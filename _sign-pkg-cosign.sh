@@ -14,6 +14,7 @@ if [ -n "${COSIGN_KEY:-}" ] && \
    [ -n "${COSIGN_KEY_PASS:+1}" ]; then
   file="$1"
   echo "Package signing with cosign: '${file}'"
+  cosign version || true
   options=''
   if cosign sign-blob --help | grep -q -F -- --signing-algorithm; then
     options='--signing-algorithm=ecdsa-sha2-512-nistp521'  # default is: ecdsa-sha2-256-nistp256 (as of 3.1.6)
