@@ -88,25 +88,7 @@ echo '! Creating self-signed Root Certificate...'
 # https://pki-tutorial.readthedocs.io/en/latest/simple/root-ca.conf.html
 # https://en.wikipedia.org/wiki/X.509
 
-if [ "${3:-}" = 'rsa' ]; then
-  cryptopt='-algorithm RSA -pkeyopt rsa_keygen_bits:4096'
-else
-  # TODO:
-  #   It seems this option needs to be enabled when signing, not when creating
-  #   the keys. It means it has to be implemented in osslsigncode. Not just
-  #   that, but osslsigncode calls OpenSSL's PKCS7_dataFinal() for the signing,
-  #   which would either need an alternate API that supports this feature or
-  #   osslsigncode reimplement this functionality on its own.
-  #   https://github.com/PowerDNS/pdns/issues/17386
-  #   https://github.com/openssl/openssl/issues/23205 (usage example from an Issue)
-  #   https://github.com/openssl/openssl/blob/69b0330a4574609a0b9f3adbef1d68b552b37a01/test/recipes/20-test_dgst.t#L375-L388
-  #   https://github.com/openssl/openssl/pull/18809 [MERGED OpenSSL 3.2.0+]
-  #   https://github.com/openssl/openssl/pull/9223
-  #     -pkeyopt ecdsa_nonce_type:deterministic
-  #     or? -sigopt ecdsa_nonce_type:deterministic
-  #     or? -sigopt nonce-type:1
-  cryptopt='-algorithm EC  -pkeyopt ec_paramgen_curve:prime256v1 -pkeyopt ec_param_enc:named_curve'
-fi
+cryptopt='-algorithm RSA -pkeyopt rsa_keygen_bits:4096'
 
 # reuse password if found on disk
 if [ -r "${root}.password" ]; then

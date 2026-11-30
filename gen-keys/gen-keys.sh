@@ -15,7 +15,6 @@ mkdir -m 700 workdir
 
   name='curl-for-win'
   year='2024'
-  # TODO: Switch to ECC once OpenSSL got support for deterministic ECDSA nonces
   ../mk-cert-code.sh "${name}" "${year}" rsa
 
   cp -p -- "${name}_${year}-ca-cert.pem"      ../curl-for-win-ca-cert.pem
