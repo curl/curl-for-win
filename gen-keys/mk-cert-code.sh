@@ -31,6 +31,7 @@ set -o errexit -o nounset; [ -n "${BASH:-}${ZSH_NAME:-}" ] && set -o pipefail
 #           understand weakly encrypted, standard .p12 files. OpenSSL-based
 #           tools (like osslsigncode) accept modern crypto algos as well.
 #           Fun read: https://www.cs.auckland.ac.nz/~pgut001/pubs/pfx.html
+#           This script does not generate the legacy/weak P12 key.
 # - .pvk is Microsoft proprietary Private Key format, encrypted (weak crypto)
 # - .spc is Microsoft name for .p7b (PKCS #7) = Software Publisher Certificate
 #           (or Certificate Bundle), internally it is DER format and contains
@@ -231,24 +232,6 @@ echo "${code_pass}" | openssl pkcs12 -passin fd:0 -in "${code}.p12" -info -nodes
 privout "${code}.p12.asn1.txt" \
 openssl asn1parse -i -inform DER -in "${code}.p12"
 
-# Windows cannot decrypt it if any secure option is used, so create one with
-# weak encryption:
-exec 3<<EOF
-${code_pass}
-EOF
-echo "${code_pass}" | openssl pkcs12 -export \
-  -legacy -iter 3000000 \
-  -passout fd:3 \
-  -passin fd:0 -inkey "${code}-private.pem" \
-  -in "${code}-cert.pem" \
-  -chain -CAfile "${root}-cert.pem" \
-  -out "${code}-weak.p12"
-# `-nokeys` option avoids dumping unencrypted private key
-# (keeping the output private anyway)
-echo "${code_pass}" | openssl pkcs12 -passin fd:0 -in "${code}-weak.p12" -info -nodes -nokeys -out "${code}-weak.p12.txt" -legacy
-privout "${code}-weak.p12.asn1.txt" \
-openssl asn1parse -i -inform DER -in "${code}-weak.p12"
-
 # Encrypt private key once again, for distribution (ASCII, binary)
 age-keygen  -pq --output="${code}.p12.age.key"
 age --encrypt --identity="${code}.p12.age.key" --armor "${code}.p12" > "${code}.p12.age.asc"
@@ -314,17 +297,17 @@ if [ -f "${test}" ]; then
     *)            unixts="$(TZ=UTC stat --format '%Y' "${test}")";;
   esac
 
-  echo "${code_pass}" | osslsigncode sign -h sha512 \
+  echo "${code_pass}" | osslsigncode sign -nolegacy -h sha512 \
     -in "${test}" -out "${test%.exe}-signed-ossl-ts-1.exe" \
     -ts "${ts}" \
     -pkcs12 "${temp}" -readpass -
 
-  echo "${code_pass}" | osslsigncode sign -h sha512 \
+  echo "${code_pass}" | osslsigncode sign -nolegacy -h sha512 \
     -in "${test}" -out "${test%.exe}-signed-ossl-1.exe" \
     -time "${unixts}" \
     -pkcs12 "${temp}" -readpass -
   sleep 3
-  echo "${code_pass}" | osslsigncode sign -h sha512 \
+  echo "${code_pass}" | osslsigncode sign -nolegacy -h sha512 \
     -in "${test}" -out "${test%.exe}-signed-ossl-2.exe"  \
     -time "${unixts}" \
     -pkcs12 "${temp}" -readpass -
