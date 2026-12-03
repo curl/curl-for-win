@@ -29,7 +29,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
   ```sh
   minisign -VP RWQcXBEFq5MO2MDhlrz30eklTuapCJXgMYBo3WDnlugoumiHsewGfvfK -m curl-8.17.0-win64-mingw.zip
   ```
-  or OpenSSH, with
+  or OpenSSH (Post-quantum), with
   [id](https://raw.githubusercontent.com/curl/curl-for-win/main/id-curl-for-win-sign.id):
   ```sh
   ssh-keygen -Y verify -n file -f id-curl-for-win-sign.id -I id-curl-for-win-sign -s curl-8.17.0-win64-mingw.zip.sig < curl-8.17.0-win64-mingw.zip

@@ -65,8 +65,6 @@ jobs:
           COSIGN_KEY_PASS: '${{ secrets.COSIGN_KEY_PASS }}'
           MINISIGN_AGE_PASS: '${{ secrets.MINISIGN_AGE_PASS }}'
           MINISIGN_KEY_PASS: '${{ secrets.MINISIGN_KEY_PASS }}'
-          SIGN_SSH_AGE_PASS: '${{ secrets.SIGN_SSH_AGE_PASS }}'
-          SIGN_SSH_KEY_PASS: '${{ secrets.SIGN_SSH_KEY_PASS }}'
           SIGN_PKG_AGE_PASS: '${{ secrets.SIGN_PKG_AGE_PASS }}'
           SIGN_PKG_KEY_PASS: '${{ secrets.SIGN_PKG_KEY_PASS }}'
         run: |
@@ -295,7 +293,7 @@ jobs:
             "${OCI_IMAGE_DEBIAN_TESTING}" \
             sh -c ./_ci-linux-debian.sh >/dev/null 2>&1
           cd ..
-          find . -maxdepth 1 -type f -name '*-*-mingw*.*' | grep -a -v -E '\.(asc|sigstore)$' | while read -r f; do
+          find . -maxdepth 1 -type f -name '*-*-mingw*.*' | grep -a -v -E '\.(asc|sig|sigstore)$' | while read -r f; do
             if [[ -f "${f}" && -f 2nd/"${f}" ]]; then
               if ! diff -u "${f}" 2nd/"${f}"; then
                 echo "File differs: ${f}"

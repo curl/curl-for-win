@@ -49,13 +49,13 @@ mkdir -m 700 workdir
 
   # 5. SSH package signing key
 
-  # TODO: switch to mldsa44-ed25519 once supported on all host machines
-  ../mk-ssh-keygen.sh ed25519 'id-curl-for-win-sign' ../id-curl-for-win-sign.key.asc
+  ../mk-ssh-keygen.sh mldsa44-ed25519 'id-curl-for-win-sign' ../id-curl-for-win-sign.key.asc
 
   echo "id-curl-for-win-sign $(cat id-curl-for-win-sign.pub)" > ../id-curl-for-win-sign.id
 
   # 6. SSH deploy key for CI script (restricted)
 
+  # TODO: switch to mldsa44-ed25519 once feasible
   ../mk-ssh-keygen.sh ed25519 'id-curl-for-win-deploy' ../deploy.key.asc
 
   # 7. SOP (Stateless OpenPGP) package signing key

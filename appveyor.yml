@@ -44,10 +44,6 @@ environment:
     secure: 'abLXuqdfwj2eEIRPDttWHzS3ZAUdGu6oJDbaKvXMoE+vFFPvhap7dMrY/CD64+JA3KEAICUkRPccHekAw5s4qVY9RkaVLMcrkX0SY2fI6bg='
   SIGN_PKG_KEY_PASS:
     secure: 'hPd2pmh39DzHjaINLeLKHl3VGVuAuRlLt05nhU7fph55KBeTBjtkHNaKUxBu+3Ev'
-  SIGN_SSH_AGE_PASS:
-    secure: 'abLXuqdfwj2eEIRPDttWH1vEGRKXMKE541ykvU8vMH8onXGlPArEBxq+Lfv12SljMUYDLNt3so/jU6jldTMue5OfOM4gCL/qH1CojAZoL1Y='
-  SIGN_SSH_KEY_PASS:
-    secure: 'Pnm50UaoYxvXxJGOfbCt67Pa2ZVMv3ZqG0lzDFqGHmo+NqTkhQHnV2Gb9mv/k2ch'
   MINISIGN_AGE_PASS:
     secure: 'abLXuqdfwj2eEIRPDttWHzuGnuKnMX4SAglUz8MUNMc/5MBuhUu9Qx675+HrfQOeEln1zBIbMWdiSgfi1avCwoS9eE+ZZd7Egi4e4icEPus='
   MINISIGN_KEY_PASS:
