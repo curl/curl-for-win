@@ -49,6 +49,7 @@ mkdir -m 700 workdir
 
   # 5. SSH package signing key
 
+  # TODO: switch to mldsa44-ed25519 once supported on all host machines
   ../mk-ssh-keygen.sh ed25519 'id-curl-for-win-sign' ../id-curl-for-win-sign.key.asc
 
   echo "id-curl-for-win-sign $(cat id-curl-for-win-sign.pub)" > ../id-curl-for-win-sign.id
