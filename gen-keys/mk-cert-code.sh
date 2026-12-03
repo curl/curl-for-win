@@ -88,6 +88,7 @@ echo '! Creating self-signed Root Certificate...'
 # https://pki-tutorial.readthedocs.io/en/latest/simple/root-ca.conf.html
 # https://en.wikipedia.org/wiki/X.509
 
+# TODO: switch to PQC/hybrid once supported
 cryptopt='-algorithm RSA -pkeyopt rsa_keygen_bits:4096'
 
 # reuse password if found on disk
