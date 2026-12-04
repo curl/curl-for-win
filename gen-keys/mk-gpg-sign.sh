@@ -56,8 +56,8 @@ my_gpg --verbose \
   --s2k-count 65011712 \
   --cert-digest-algo SHA512 \
   --compress-algo 'Uncompressed' \
-  --default-preference-list 'SHA512 SHA384 SHA256 Uncompressed' \
-  --personal-digest-preferences 'SHA512 SHA384 SHA256' \
+  --default-preference-list 'SHA512 Uncompressed' \
+  --personal-digest-preferences 'SHA512' \
   --personal-cipher-preferences '' \
   --personal-aead-preferences '' \
   --personal-compress-preferences 'Uncompressed' \
