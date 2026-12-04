@@ -68,7 +68,7 @@ my_gpg --verbose \
   --force-aead \
   --full-timestrings \
   --no-comments \
-  --generate-key - << EOF 2>&1 | grep -a -F 'revocation certificate' | grep -a -o -m 1 -E '[A-F0-9]{40,}' > "${master}-id.txt"
+  --generate-key - << EOF 2>&1 | grep -a -F 'revocation certificate' | grep -a -o -E '[A-F0-9]{40,}' | head -n 1 > "${master}-id.txt"
 Key-Type: EDDSA
 Key-Curve: Ed25519
 Key-Usage: ${usage}

@@ -71,8 +71,8 @@ what='Code'
 
 [ -n "${base}" ] || exit 1
 
-echo "OpenSSL      $(openssl version 2>/dev/null | grep -Eo -m 1 ' [0-9]+.[0-9]+.[0-9a-z]+')"
-echo "osslsigncode $(osslsigncode -v 2>/dev/null | grep -Eo -m 1 ' [0-9]+.[0-9]+.[0-9]+')"
+echo "OpenSSL      $(openssl version 2>/dev/null | grep -Eo ' [0-9]+.[0-9]+.[0-9a-z]+' | head -n 1)"
+echo "osslsigncode $(osslsigncode -v 2>/dev/null | grep -Eo ' [0-9]+.[0-9]+.[0-9]+' | head -n 1)"
 
 # C  = Country
 # L  = Locality

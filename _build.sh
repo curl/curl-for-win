@@ -1759,7 +1759,7 @@ build_single_target() {
           if [ -z "${mingwver}" ]; then
             [ -n "${mingwver}" ] || mingwver="$(pacman --query --info mingw-w64-crt || true)"
             [ -n "${mingwver}" ] || mingwver="$(apk    info --webpage mingw-w64-crt || true)"
-            [ -n "${mingwver}" ] && mingwver="$(printf '%s' "${mingwver}" | grep -a -E '(^Version|webpage:)' | grep -a -m1 -o -E '[0-9][0-9.]*' | head -n 1 || true)"
+            [ -n "${mingwver}" ] && mingwver="$(printf '%s' "${mingwver}" | grep -a -E '(^Version|webpage:)' | grep -a -o -E '[0-9][0-9.]*' | head -n 1 || true)"
           fi
           ;;
       esac
@@ -1774,7 +1774,7 @@ build_single_target() {
         if [ -z "${libgccver}" ]; then
           [ -n "${libgccver}" ] || libgccver="$(pacman --query --info gcc-libs || true)"
           [ -n "${libgccver}" ] || libgccver="$(apk    info --webpage libgcc || true)"
-          [ -n "${libgccver}" ] && libgccver="$(printf '%s' "${libgccver}" | grep -a -E '(^Version|webpage:)' | grep -a -m1 -o -E '[0-9][0-9.]*' | head -n 1 || true)"
+          [ -n "${libgccver}" ] && libgccver="$(printf '%s' "${libgccver}" | grep -a -E '(^Version|webpage:)' | grep -a -o -E '[0-9][0-9.]*' | head -n 1 || true)"
         fi
       else
         [ -n "${libgccver}" ] || libgccver="$(dpkg-query --showformat='${Version}' --show 'libgcc-*-dev-*-cross' || true)"
@@ -1785,14 +1785,14 @@ build_single_target() {
     if [ "${_CRT}" = 'musl' ]; then
       if [ "${_HOST}" = 'mac' ]; then
         # Terrible hack to retrieve musl version
-        libcver="$(grep -a -m1 -o -E '\x00[0-9]+\.[0-9]+\.[0-9]+\x00' "${brew_root}/opt/musl-cross/libexec/${_machine}-linux-musl/lib/libc.so" | head -n 1 || true)"
+        libcver="$(grep -a -o -E '\x00[0-9]+\.[0-9]+\.[0-9]+\x00' "${brew_root}/opt/musl-cross/libexec/${_machine}-linux-musl/lib/libc.so" | head -n 1 || true)"
       fi
       [ -n "${libcver}" ] || libcver="$(dpkg-query --showformat='${Version}\n' --show musl | head -n 1 || true)"
       [ -n "${libcver}" ] || libcver="$(rpm --query --queryformat '.%{VERSION}' musl-devel || true)"
       if [ -z "${libcver}" ]; then
         [ -n "${libcver}" ] || libcver="$(pacman --query --info musl || true)"
         [ -n "${libcver}" ] || libcver="$(apk    info --webpage musl || true)"
-        [ -n "${libcver}" ] && libcver="$(printf '%s' "${libcver}" | grep -a -E '(^Version|webpage:)' | grep -a -m1 -o -E '[0-9][0-9.]*' | head -n 1 || true)"
+        [ -n "${libcver}" ] && libcver="$(printf '%s' "${libcver}" | grep -a -E '(^Version|webpage:)' | grep -a -o -E '[0-9][0-9.]*' | head -n 1 || true)"
       fi
       [ -n "${libcver}" ] && libcver="musl ${libcver}"
     else
@@ -1808,16 +1808,16 @@ build_single_target() {
     # '|| true' added to workaround 141 pipe failures on Alpine
     # after grep successfully parsing the version number.
     # https://stackoverflow.com/questions/19120263/why-exit-code-141-with-grep-q
-    binver="binutils $("${_STRIP_BIN}" --version | grep -m1 -o -a -E '[0-9]+\.[0-9]+(\.[0-9]+)?' || true)"
+    binver="binutils $("${_STRIP_BIN}" --version | grep -o -a -E '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -n 1 || true)"
   elif [ "${_TOOLCHAIN}" != 'llvm-apple' ] && \
        [ -n "${_STRIP_BINUTILS}" ] && \
        [ "${boringssl}" = '1' ]; then
-    binver="binutils $("${_STRIP_BINUTILS}" --version | grep -m1 -o -a -E '[0-9]+\.[0-9]+(\.[0-9]+)?' || true)"
+    binver="binutils $("${_STRIP_BINUTILS}" --version | grep -o -a -E '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -n 1 || true)"
   elif [ "${_TOOLCHAIN}" = 'llvm-apple' ] && \
        [ "${_STRIP_LIB}" != "${_STRIP_BIN}" ] && \
        [ "${_STRIP_LIB}" != 'echo' ]; then
     # `llvm-strip` used on static libs as a replacement for Xcode strip
-    binver="llvm-strip $("${_STRIP_LIB}" --version | grep -m1 -o -a -E '[0-9]+\.[0-9]+(\.[0-9]+)?' || true)"
+    binver="llvm-strip $("${_STRIP_LIB}" --version | grep -o -a -E '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -n 1 || true)"
   fi
 
   nasmver=''
