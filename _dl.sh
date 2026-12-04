@@ -569,7 +569,7 @@ my_gpg --version | grep -a -F gpg
 # "fatal: detected dubious ownership in repository at '<sandbox-path>'
 # To add an exception for this directory, call:"
 _pwd="$(pwd)"
-if ! git config --global safe.directory | grep -q -F "${_pwd}"; then
+if ! git config --global safe.directory | grep -F "${_pwd}" >/dev/null; then
   git config --global --add safe.directory "${_pwd}"
 fi
 
@@ -590,7 +590,7 @@ live_xt() {
     hash="$(sha256sum --tag pkg.bin)"
     echo "${hash}"
     if [ -n "${2:-}" ]; then
-      echo "${hash}" | grep -q -a -F -w -- "${2:-}" || exit 1
+      echo "${hash}" | grep -a -F -w -- "${2:-}" >/dev/null || exit 1
     fi
     rm -r -f -- "${pkg:?}"; mkdir -- "${pkg}"
     if [ "${pkg}" = 'certdata' ]; then

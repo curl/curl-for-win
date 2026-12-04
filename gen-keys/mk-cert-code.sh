@@ -311,7 +311,7 @@ if [ -f "${test}" ]; then
     echo '! Info: osslsigncode code signing: non-deterministic'
   fi
 
-  if osslsigncode verify -CAfile "${root}-cert.pem" "${test}" 2>/dev/null | grep -q 'Signature verification: ok'; then
+  if osslsigncode verify -CAfile "${root}-cert.pem" "${test}" 2>/dev/null | grep 'Signature verification: ok' >/dev/null; then
     echo "! Fail: unsigned exe passes: ${test}"
   else
     echo "! OK: unsigned exe fails: ${test}"
@@ -325,7 +325,7 @@ if [ -f "${test}" ]; then
     openssl asn1parse -i -inform PEM -in "${file}.pkcs7" > "${file}.pkcs7.asn1.txt" || true
 
     # Verify signature with osslsigncode
-    if osslsigncode verify -CAfile "${root}-cert.pem" "${file}" 2>/dev/null | grep -q 'Signature verification: ok'; then
+    if osslsigncode verify -CAfile "${root}-cert.pem" "${file}" 2>/dev/null | grep 'Signature verification: ok' >/dev/null; then
       echo "! OK: signed exe passes 'osslsigncode verify': ${file}"
     else
       echo "! Fail: signed exe fails 'osslsigncode verify': ${file}"

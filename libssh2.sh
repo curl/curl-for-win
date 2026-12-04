@@ -96,7 +96,7 @@ _VER="$1"
       cp -f -p docs/*.md "${_DST}/"
     else
       for file in docs/*; do
-        if [ -f "${file}" ] && echo "${file}" | grep -q -a -v -E '(\.|/Makefile$)'; then
+        if [ -f "${file}" ] && echo "${file}" | grep -a -v -E '(\.|/Makefile$)' >/dev/null; then
           cp -f -p -- "${file}" "${_DST}/${file}.txt"
         fi
       done

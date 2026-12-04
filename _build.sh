@@ -468,11 +468,11 @@ if [ "${_HOST}" = 'linux' ] && \
     if [ "${unamem}" = 'x86_64' ]; then
       curl --disable --fail --silent --show-error --connect-timeout 15 --max-time 60 --retry 3 --retry-connrefused --retry-max-time 60 \
         --location --proto-redir =https "https://github.com/FiloSottile/age/releases/download/v${AGE_LINUX_AMD64_VER_}/age-v${AGE_LINUX_AMD64_VER_}-linux-amd64.tar.gz" --output pkg.bin
-      sha256sum pkg.bin | tee /dev/stderr | grep -qwF -- "${AGE_LINUX_AMD64_HASH}" && tar -xf pkg.bin && rm -f pkg.bin
+      sha256sum pkg.bin | tee /dev/stderr | grep -w -F -- "${AGE_LINUX_AMD64_HASH}" >/dev/null && tar -xf pkg.bin && rm -f pkg.bin
     elif [ "${unamem}" = 'aarch64' ]; then
       curl --disable --fail --silent --show-error --connect-timeout 15 --max-time 60 --retry 3 --retry-connrefused --retry-max-time 60 \
         --location --proto-redir =https "https://github.com/FiloSottile/age/releases/download/v${AGE_LINUX_ARM64_VER_}/age-v${AGE_LINUX_ARM64_VER_}-linux-arm64.tar.gz" --output pkg.bin
-      sha256sum pkg.bin | tee /dev/stderr | grep -qwF -- "${AGE_LINUX_ARM64_HASH}" && tar -xf pkg.bin && rm -f pkg.bin
+      sha256sum pkg.bin | tee /dev/stderr | grep -w -F -- "${AGE_LINUX_ARM64_HASH}" >/dev/null && tar -xf pkg.bin && rm -f pkg.bin
     fi
     export PATH; PATH="$(pwd)/age:${PATH}"
   fi
@@ -558,7 +558,7 @@ _ori_path="${PATH}"
 bld() {
   bldtools='(cmake|gnumake)'
   pkg="$1"
-  if [ -z "${CW_BLD:-}" ] || echo " ${CW_BLD} " | grep -q -E -- " ${pkg}(-${bldtools})? "; then
+  if [ -z "${CW_BLD:-}" ] || echo " ${CW_BLD} " | grep -E -- " ${pkg}(-${bldtools})? " >/dev/null; then
     shift
 
     export _BLDDIR="${_PKGDIR}"
@@ -640,7 +640,7 @@ build_single_target() {
       _TOOLCHAIN='mingw-w64'
     fi
   elif [ "${_OS}" = 'mac' ] && [ "${_CC}" = 'gcc' ]; then
-    if "${_CC}${CW_CCSUFFIX}" --version | grep -q -a -E '(Apple clang|Apple LLVM|based on LLVM)'; then
+    if "${_CC}${CW_CCSUFFIX}" --version | grep -a -E '(Apple clang|Apple LLVM|based on LLVM)' >/dev/null; then
       _CC='llvm'
       _TOOLCHAIN='llvm-apple'  # Apple clang
     fi

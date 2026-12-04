@@ -582,12 +582,12 @@ _VER="$1"
     set +x
     # Copy suffix-less files (not directories), with a .txt suffix added to them
     for file in docs/*; do
-      if [ -f "${file}" ] && echo "${file}" | grep -q -a -v -F '.'; then
+      if [ -f "${file}" ] && echo "${file}" | grep -a -v -F '.' >/dev/null; then
         cp -f -p -- "${file}" "${_DST}/${file}.txt"
       fi
     done
     for file in docs/libcurl/*; do
-      if [ -f "${file}" ] && echo "${file}" | grep -q -a -v -F '.'; then
+      if [ -f "${file}" ] && echo "${file}" | grep -a -v -F '.' >/dev/null; then
         cp -f -p -- "${file}" "${_DST}/${file}.txt"
       fi
     done
