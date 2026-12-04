@@ -79,8 +79,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 - ARM64 host machines are supported and used when available, for efficiency.
 - You can look up our package hashes in lines starting with `SHA` in the
   [build log](https://github.com/curl/curl-for-win/actions/workflows/release.yml).
-- We code-sign with a self-signed certificate on Windows, and avoid trusted
-  timestamps for reproducibility.
+- We code-sign with a self-signed RSA-4096 certificate on Windows, and avoid
+  trusted timestamps for reproducibility.
 
 # Features
 
