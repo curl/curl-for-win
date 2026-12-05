@@ -22,6 +22,7 @@ mkdir -m 700 workdir
 
   # 2. GPG package signing key
 
+  # TODO: switch to RSA-4096
   name='curl-for-win-release-test'
   mail="${name}@localhost"
   ../mk-gpg-sign.sh '' "${name}" "${mail}"
@@ -31,6 +32,7 @@ mkdir -m 700 workdir
 
   # 3. minisign package signing key
 
+  # TODO: switch to SLH-DSA algorithm
   name='curl-for-win'
   year='2026'
   ../mk-minisign.sh "${name}" "${year}"
