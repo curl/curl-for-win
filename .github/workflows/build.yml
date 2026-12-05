@@ -522,13 +522,16 @@ jobs:
 
   mac-clang:
     name: 'mac-clang'
-    runs-on: macos-latest
+    runs-on: xcode-27
     timeout-minutes: 15
     environment: 'production'
     env:
       CW_JOBS: '4'
     steps:
       - uses: $/.github/actions/macos-fix-certs
+
+      - name: 'test'
+        run: /usr/bin/ssh -V
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
