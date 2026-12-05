@@ -14,7 +14,13 @@ key="$2"
 
 install -m 600 /dev/null "${key}.password"; key_pass="$(pwgen --secure 42 1 | tee -a "${key}.password")"
 
-rm -f "${key}"; ssh-keygen -N "${key_pass}" -a 256 -Z aes256-gcm@openssh.com -t "${algo}" -f "${key}" -C "${key}"
+curve=''
+if [ "${algo}" = 'ecdsa' ]; then
+  curve='-b 521'
+fi
+rm -f "${key}"
+# shellcheck disable=SC2086
+ssh-keygen -N "${key_pass}" -a 256 -Z aes256-gcm@openssh.com -t "${algo}" ${curve} -f "${key}" -C "${key}"
 
 # Encrypt private key once again, for distribution (ASCII, binary)
 age-keygen  -pq --output="${key}.age.key"

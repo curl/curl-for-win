@@ -56,7 +56,7 @@ mkdir -m 700 workdir
   # 6. SSH deploy key for CI script (restricted)
 
   # TODO: switch to mldsa44-ed25519 once feasible
-  ../mk-ssh-keygen.sh ed25519 'id-curl-for-win-deploy' ../deploy.key.asc
+  ../mk-ssh-keygen.sh ecdsa 'id-curl-for-win-deploy' ../deploy.key.asc
 
   # 7. SOP (Stateless OpenPGP) package signing key
 
