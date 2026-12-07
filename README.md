@@ -27,12 +27,12 @@ SPDX-License-Identifier: CC-BY-SA-4.0
   or [minisign 2.0.0+](https://jedisct1.github.io/minisign/), with
   [public key](https://raw.githubusercontent.com/curl/curl-for-win/main/minisign2.pub):
   ```sh
-  minisign -VP U0w3vo1g7QVRvV08HoI9VE1G2EN6mmw1PkWqzanw5QRjM1zYJMFNWoi4 -m curl-8.24.0-win64-mingw.zip
+  minisign -VP U0w3vo1g7QVRvV08HoI9VE1G2EN6mmw1PkWqzanw5QRjM1zYJMFNWoi4 -m curl-8.24.0_1-win64-mingw.zip
   ```
   or OpenSSH 10.4+ (post-quantum/hybrid), with
   [id](https://raw.githubusercontent.com/curl/curl-for-win/main/id-curl-for-win-sign.id):
   ```sh
-  ssh-keygen -Y verify -n file -f id-curl-for-win-sign.id -I id-curl-for-win-sign -s curl-8.17.0-win64-mingw.zip.sig < curl-8.17.0-win64-mingw.zip
+  ssh-keygen -Y verify -n file -f id-curl-for-win-sign.id -I id-curl-for-win-sign -s curl-8.23.0_11-win64-mingw.zip.sig < curl-8.23.0_11-win64-mingw.zip
   ```
   or PGP, with:
   [`BDCF 067D 3908 B272 7A4A 9487 67C1 0037 40BF 8DC2`](https://raw.githubusercontent.com/curl/curl-for-win/main/sign-pkg-public.asc)
