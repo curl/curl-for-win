@@ -62,7 +62,7 @@ mkdir -m 700 workdir
 
   # 7. SOP (Stateless OpenPGP) package signing key
 
-  name='curl-for-win-release-test@localhost-sign'
+  name='curl-for-win-release-test@localhost-sign-sop'
   ../mk-sop-sign.sh "${name}"
 
   cp -p -- "${name}-public.asc"          ../sign-pkg-sop-public.asc
