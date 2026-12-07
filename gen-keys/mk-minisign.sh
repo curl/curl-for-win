@@ -11,15 +11,11 @@ set -o errexit -o nounset; [ -n "${BASH:-}${ZSH_NAME:-}" ] && set -o pipefail
 
 readonly base="$1"
 readonly revi="$2"
-readonly prfx="${base}_${revi}-minisign"
+readonly prfx="${base}_${revi}-minisign2"
 
 install -m 600 /dev/null "${prfx}.password"; key_pass="$(pwgen --secure 42 1 | tee -a "${prfx}.password")"
 
 printf "%s\n%s\n" "${key_pass}" "${key_pass}" | minisign -G -p "${prfx}.pub" -s "${prfx}.key"
-
-if command -v minizign >/dev/null 2>&1; then
-  minizign -p "${prfx}.pub" -C > "${prfx}.pub.ssh"
-fi
 
 # Encrypt private key once again, for distribution (ASCII, binary)
 age-keygen  -pq --output="${prfx}.key.age.key"

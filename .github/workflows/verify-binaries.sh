@@ -35,7 +35,7 @@ for suffix in \
   curl --disable --fail --silent --show-error --connect-timeout 15 --max-time 60 --retry 3 --retry-connrefused --retry-max-time 60 \
     --output _pkg.bin          "${url}" \
     --output _pkg.bin.asc      "${url}.asc" \
-    --output _pkg.bin.minisig  "${url}.minisig" \
+    --output _pkg.bin.minisig2 "${url}.minisig2" \
     --output _pkg.bin.sigstore "${url}.sigstore" \
     --output _pkg.bin.sig      "${url}.sig" \
     --output _pkg.bin.txt      "${url}.txt"
@@ -44,7 +44,7 @@ for suffix in \
   echo '--- cosign ---'
   cosign verify-blob --key cosign.pub.asc --bundle _pkg.bin.sigstore _pkg.bin
   echo '--- minisign ---'
-  minisign -Vp minisign.pub -m _pkg.bin
+  minisign -Vp minisign2.pub -m _pkg.bin
   minisign -VP RWQcXBEFq5MO2MDhlrz30eklTuapCJXgMYBo3WDnlugoumiHsewGfvfK -m _pkg.bin
   echo '--- SSH ---'
   ssh-keygen -Y verify -n file -f id-curl-for-win-sign.id -I id-curl-for-win-sign -s _pkg.bin.sig < _pkg.bin

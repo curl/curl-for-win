@@ -32,13 +32,12 @@ mkdir -m 700 workdir
 
   # 3. minisign package signing key
 
-  # TODO: switch to SLH-DSA algorithm
   name='curl-for-win'
   year='2026'
   ../mk-minisign.sh "${name}" "${year}"
 
-  cp -p -- "${name}_${year}-minisign.pub"         ../minisign.pub
-  cp -p -- "${name}_${year}-minisign.key.age.asc" ../minisign.key.asc
+  cp -p -- "${name}_${year}-minisign2.pub"         ../minisign2.pub
+  cp -p -- "${name}_${year}-minisign2.key.age.asc" ../minisign2.key.asc
 
   # 4. package blob cosign key pair
 

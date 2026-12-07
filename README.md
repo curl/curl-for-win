@@ -24,10 +24,10 @@ SPDX-License-Identifier: CC-BY-SA-4.0
   ```sh
   cosign verify-blob --key cosign.pub.asc --bundle curl-8.17.0-win64-mingw.zip.sigstore curl-8.17.0-win64-mingw.zip
   ```
-  or [minisign](https://jedisct1.github.io/minisign/), with
-  [public key](https://raw.githubusercontent.com/curl/curl-for-win/main/minisign.pub):
+  or [minisign 2.0.0+](https://jedisct1.github.io/minisign/), with
+  [public key](https://raw.githubusercontent.com/curl/curl-for-win/main/minisign2.pub):
   ```sh
-  minisign -VP RWQcXBEFq5MO2MDhlrz30eklTuapCJXgMYBo3WDnlugoumiHsewGfvfK -m curl-8.17.0-win64-mingw.zip
+  minisign -VP U0w3vo1g7QVRvV08HoI9VE1G2EN6mmw1PkWqzanw5QRjM1zYJMFNWoi4 -m curl-8.17.0-win64-mingw.zip
   ```
   or OpenSSH 10.4+ (post-quantum/hybrid), with
   [id](https://raw.githubusercontent.com/curl/curl-for-win/main/id-curl-for-win-sign.id):

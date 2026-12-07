@@ -18,9 +18,8 @@ if [ -n "${MINISIGN_KEY:-}" ] && \
     *)       unixts="$(TZ=UTC stat -c '%Y' "${file}")";;
   esac
   echo "Package signing with minisign: '${file}'"
-  # Signature saved to "${file}.minisign"
-  # The -l option is able to create signatures compatible with signify,
-  # but it is not recommended by the minisign documentation.
+  minisign -v
+  # Signature saved to "${file}.minisig2"
   # https://jedisct1.github.io/minisign/
   minisign -S -s "${MINISIGN_KEY}" -m "${file}" -t "timestamp:${unixts} file:${file} hashed" <<EOF
 ${MINISIGN_KEY_PASS}

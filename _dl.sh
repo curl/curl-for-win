@@ -120,6 +120,10 @@ cat <<EOF
     "url": "https://github.com/mtrojnar/osslsigncode/archive/refs/tags/{vermm}.tar.gz"
   },
   {
+    "name": "minisign-linux",
+    "url": "https://github.com/jedisct1/minisign/releases/download/{ver}/minisign-{ver}-linux.tar.gz"
+  },
+  {
     "name": "age-linux-amd64",
     "url": "https://github.com/FiloSottile/age/releases/download/v{ver}/age-v{ver}-linux-amd64.tar.gz"
   },

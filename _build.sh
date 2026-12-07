@@ -457,7 +457,7 @@ if [ "${_OS}" = 'win' ] && \
   echo "! Using llvm-mingw: '${CW_LLVM_MINGW_PATH}' (${CW_LLVM_MINGW_VER_})"
 fi
 
-# Download pqc-compatible age version if not offered by the environment
+# Download PQC-compatible age version if not offered by the environment
 if [ "${_HOST}" = 'linux' ] && \
    [ -n "${SIGN_CODE_AGE_PASS:+1}${COSIGN_AGE_PASS:+1}${DEPLOY_AGE_PASS:+1}${MINISIGN_AGE_PASS:+1}${SIGN_PKG_AGE_PASS:+1}${SIGN_SSH_AGE_PASS:+1}" ]; then
   age_ver_str="$(age --version | tr -d 'v')"
@@ -503,10 +503,27 @@ EOF
   fi
 fi
 
+# Download PQC-compatible minisign version if not offered by the environment
+if [ "${_HOST}" = 'linux' ] && \
+   [ -n "${MINISIGN_AGE_PASS:+1}" ]; then
+  minisign_ver_str="$(minisign -v | sed 's/minisign //g')"
+  minisign_ver="$(printf '%02d%02d' \
+    "$(printf '%s' "${minisign_ver_str}" | cut -d '.' -f 1)" \
+    "$(printf '%s' "${minisign_ver_str}" | cut -d '.' -f 2)")"
+  if [[ "${minisign_ver}" -lt 0200 && ( "${unamem}" = 'aarch64' || "${unamem}" = 'x86_64' ) ]]; then
+    curl --disable --fail --silent --show-error --connect-timeout 15 --max-time 60 --retry 3 --retry-connrefused --retry-max-time 60 \
+      --location --proto-redir =https "https://github.com/jedisct1/minisign/releases/download/${MINISIGN_LINUX_VER_}/minisign-${MINISIGN_LINUX_VER_}-linux.tar.gz" --output pkg.bin
+    sha256sum pkg.bin | tee /dev/stderr | grep -w -F -- "${MINISIGN_LINUX_HASH}" >/dev/null && tar -xf pkg.bin && rm -f pkg.bin
+    export PATH; PATH="$(pwd)/minisign-linux/${unamem}:${PATH}"
+  fi
+  command -v minisign
+  minisign -v
+fi
+
 # Decrypt package signing minisign key
 if command -v age >/dev/null 2>&1 &&
    command -v minisign >/dev/null 2>&1; then
-  export MINISIGN_KEY; MINISIGN_KEY='minisign.key'
+  export MINISIGN_KEY; MINISIGN_KEY='minisign2.key'
   if [ -s "${MINISIGN_KEY}.asc" ] && \
      [ -n "${MINISIGN_AGE_PASS:+1}" ]; then
     install -m 600 /dev/null "${MINISIGN_KEY}"
