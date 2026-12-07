@@ -69,8 +69,8 @@ my_gpg --verbose \
   --full-timestrings \
   --no-comments \
   --generate-key - << EOF 2>&1 | grep -a -F 'revocation certificate' | grep -a -o -E '[A-F0-9]{40,}' | head -n 1 > "${master}-id.txt"
-Key-Type: EDDSA
-Key-Curve: Ed25519
+Key-Type: ECDSA
+Key-Curve: secp521r1
 Key-Usage: ${usage}
 Name-Real: ${name}
 #Name-Comment: my comment
@@ -146,5 +146,15 @@ my_gpg --list-packets --verbose --debug 0x02 2>/dev/null \
 # Encrypt private key once again, for distribution (ASCII, binary)
 age-keygen  -pq --output="${master}-private.gpg.age.key"
 age --encrypt --identity="${master}-private.gpg.age.key" --armor "${master}-private.gpg" > "${master}-private.gpg.age.asc"
+
+echo 'test payload' > test.bin
+gpg --batch --yes --no-tty \
+  --pinentry-mode loopback --passphrase-fd 0 \
+  --keyid-format 0xlong \
+  --compatibility-flags 'no-manu' \
+  --detach-sign --armor --local-user "${fp}" test.bin <<EOF
+${key_pass}
+EOF
+gpg --verify test.bin.asc test.bin
 
 rm -r -f -- "${dir}"; unset GNUPGHOME

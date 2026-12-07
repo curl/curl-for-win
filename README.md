@@ -35,10 +35,10 @@ SPDX-License-Identifier: CC-BY-SA-4.0
   ssh-keygen -Y verify -n file -f id-curl-for-win-sign.id -I id-curl-for-win-sign -s curl-8.23.0_11-win64-mingw.zip.sig < curl-8.23.0_11-win64-mingw.zip
   ```
   or PGP, with:
-  [`BDCF 067D 3908 B272 7A4A 9487 67C1 0037 40BF 8DC2`](https://raw.githubusercontent.com/curl/curl-for-win/main/sign-pkg-public.asc)
+  [`EBA0 7894 0BD5 0EFA 4E53 75F2 E4B1 04AE 5C1D C392`](https://raw.githubusercontent.com/curl/curl-for-win/main/sign-pkg-public.asc)
   ```sh
   gpg --import sign-pkg-public.asc
-  gpg --verify curl-8.17.0-win64-mingw.zip.asc curl-8.17.0-win64-mingw.zip
+  gpg --verify curl-8.24.0_1-win64-mingw.zip.asc curl-8.24.0_1-win64-mingw.zip
   ```
 - Standalone `curl`, `trurl` tools and `libcurl` DLL. Static libraries
   included.

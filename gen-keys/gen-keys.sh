@@ -22,7 +22,6 @@ mkdir -m 700 workdir
 
   # 2. GPG package signing key
 
-  # TODO: switch to RSA-4096
   name='curl-for-win-release-test'
   mail="${name}@localhost"
   ../mk-gpg-sign.sh '' "${name}" "${mail}"
