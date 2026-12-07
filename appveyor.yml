@@ -39,10 +39,6 @@ environment:
     secure: 'abLXuqdfwj2eEIRPDttWH6lp2c8C2Rtz437nnMOxT6FDS1yWu272JPXDAq5hcqub/AafmIjMcMZroK6LP8rYIQ4yVwNCdYU4l7Qu0wz9/qA='
   SIGN_CODE_KEY_PASS:
     secure: 'dGiua20PNhgaxUGN2xEksAsyeobYHBu6Sh3OJFMGT7qvJRE8h+CoZ0MzRGWrrLxk'
-  MINISIGN_AGE_PASS:
-    secure: 'abLXuqdfwj2eEIRPDttWHzuGnuKnMX4SAglUz8MUNMc/5MBuhUu9Qx675+HrfQOeEln1zBIbMWdiSgfi1avCwoS9eE+ZZd7Egi4e4icEPus='
-  MINISIGN_KEY_PASS:
-    secure: 'zVUZlA13ycmDZs10UNTpFRC3zPZgZCbRTcj2lLEzVxllwHJ8eKL8wnhxOVGYg560'
   COSIGN_AGE_PASS:
     secure: 'abLXuqdfwj2eEIRPDttWH94uZrYHLg640oMdTLmBHnShCfRNvzkCQ9lN8YeSUmXMyzQtbAnAgHwFBa1VeZaNNZNluUxEWAVCzfnmSTPswro='
   COSIGN_KEY_PASS:
