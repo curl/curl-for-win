@@ -59,12 +59,4 @@ mkdir -m 700 workdir
 
   # TODO: switch to mldsa44-ed25519, then mldsa87-p384 once feasible
   ../mk-ssh-keygen.sh ecdsa 'id-curl-for-win-deploy' ../deploy.key.asc
-
-  # 7. SOP (Stateless OpenPGP) package signing key
-
-  name='curl-for-win-release-test@localhost-sign-sop'
-  ../mk-sop-sign.sh "${name}"
-
-  cp -p -- "${name}-public.asc"          ../sign-pkg-sop-public.asc
-  cp -p -- "${name}-private.gpg.age.asc" ../sign-pkg-sop.gpg.asc
 )
