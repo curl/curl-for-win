@@ -47,7 +47,7 @@ cat <<EOF
     "name": "psl",
     "url": "https://raw.githubusercontent.com/publicsuffix/list/{commit}/public_suffix_list.dat",
     "refs": "refs/heads/main",
-    "bumpdays": 56,
+    "bumpdays": 52,
     "gittar": "1"
   },
   {
