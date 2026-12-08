@@ -498,11 +498,11 @@ if [ "${_HOST}" = 'linux' ] && \
     if [ "${unamem}" = 'x86_64' ]; then
       curl --disable --fail --silent --show-error --connect-timeout 15 --max-time 60 --retry 3 --retry-connrefused --retry-max-time 60 \
         --location --proto-redir =https "https://github.com/sigstore/cosign/releases/download/v${COSIGN_LINUX_AMD64_VER_}/cosign-linux-amd64" --output pkg.bin
-      sha256sum pkg.bin | tee /dev/stderr | grep -w -F -- "${COSIGN_LINUX_AMD64_HASH}" >/dev/null && mv pkg.bin cosign && chmod +x cosign
+      sha256sum pkg.bin | tee /dev/stderr | grep -w -F -- "${COSIGN_LINUX_AMD64_HASH}" >/dev/null && mkdir cosign && mv pkg.bin cosign/cosign && chmod +x cosign/cosign
     elif [ "${unamem}" = 'aarch64' ]; then
       curl --disable --fail --silent --show-error --connect-timeout 15 --max-time 60 --retry 3 --retry-connrefused --retry-max-time 60 \
-        --location --proto-redir =https "https://github.com/sigstore/cosign/releases/download/v${COSIGN_LINUX_AMD64_VER_}/cosign-linux-arm64" --output pkg.bin
-      sha256sum pkg.bin | tee /dev/stderr | grep -w -F -- "${COSIGN_LINUX_ARM64_HASH}" >/dev/null && mv pkg.bin cosign && chmod +x cosign
+        --location --proto-redir =https "https://github.com/sigstore/cosign/releases/download/v${COSIGN_LINUX_ARM64_VER_}/cosign-linux-arm64" --output pkg.bin
+      sha256sum pkg.bin | tee /dev/stderr | grep -w -F -- "${COSIGN_LINUX_ARM64_HASH}" >/dev/null && mkdir cosign && mv pkg.bin cosign/cosign && chmod +x cosign/cosign
     fi
     export PATH; PATH="$(pwd)/cosign:${PATH}"
   fi
