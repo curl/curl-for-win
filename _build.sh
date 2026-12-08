@@ -491,6 +491,25 @@ ${SIGN_PKG_AGE_PASS}
 EOF
 fi
 
+# Download PQC-compatible cosign version if not offered by the environment
+if [ "${_HOST}" = 'linux' ] && \
+   [ -n "${COSIGN_AGE_PASS:+1}" ]; then
+  if ! cosign sign-blob --help | grep -F -- --signing-algorithm >/dev/null; then
+    if [ "${unamem}" = 'x86_64' ]; then
+      curl --disable --fail --silent --show-error --connect-timeout 15 --max-time 60 --retry 3 --retry-connrefused --retry-max-time 60 \
+        --location --proto-redir =https "https://github.com/sigstore/cosign/releases/download/v${COSIGN_LINUX_AMD64_VER_}/cosign-linux-amd64" --output pkg.bin
+      sha256sum pkg.bin | tee /dev/stderr | grep -w -F -- "${COSIGN_LINUX_AMD64_HASH}" >/dev/null && mv pkg.bin cosign && chmod +x cosign
+    elif [ "${unamem}" = 'aarch64' ]; then
+      curl --disable --fail --silent --show-error --connect-timeout 15 --max-time 60 --retry 3 --retry-connrefused --retry-max-time 60 \
+        --location --proto-redir =https "https://github.com/sigstore/cosign/releases/download/v${COSIGN_LINUX_AMD64_VER_}/cosign-linux-arm64" --output pkg.bin
+      sha256sum pkg.bin | tee /dev/stderr | grep -w -F -- "${COSIGN_LINUX_ARM64_HASH}" >/dev/null && mv pkg.bin cosign && chmod +x cosign
+    fi
+    export PATH; PATH="$(pwd)/cosign:${PATH}"
+  fi
+  command -v cosign
+  cosign version || true
+fi
+
 # Decrypt package signing cosign key
 if command -v cosign >/dev/null 2>&1; then
   export COSIGN_KEY; COSIGN_KEY='cosign.key'

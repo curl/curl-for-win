@@ -132,6 +132,14 @@ cat <<EOF
     "url": "https://github.com/FiloSottile/age/releases/download/v{ver}/age-v{ver}-linux-arm64.tar.gz"
   },
   {
+    "name": "cosign-linux-amd64",
+    "url": "https://github.com/sigstore/cosign/releases/download/v{ver}/cosign-linux-amd64"
+  },
+  {
+    "name": "cosign-linux-arm64",
+    "url": "https://github.com/sigstore/cosign/releases/download/v{ver}/cosign-linux-arm64"
+  },
+  {
     "name": "zlibng",
     "url": "https://github.com/zlib-ng/zlib-ng/archive/refs/tags/{ver}.tar.gz"
   },
