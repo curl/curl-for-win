@@ -44,6 +44,7 @@ mkdir -m 700 workdir
   year='2025'
   ../mk-cosign.sh "${name}" "${year}"
 
+  # TODO: migrate away from hard default P-256 keypair once possible
   cp -p -- "${name}_${year}-cosign.pub"         ../cosign.pub.asc
   cp -p -- "${name}_${year}-cosign.key.age.asc" ../cosign.key.asc
 
