@@ -560,6 +560,12 @@ _VER="$1"
     [ -s "${out}" ] || rm -f "${out}"
 
     if [ "${CW_CURL_TEST:-}" = '1' ]; then
+      if [ "${_HOST}" = 'linux' ] && [ "${_OS}" = 'win' ] && [ -z "${CURL_CA_BUNDLE:-}" ]; then
+        # Use the OS root bundle when Wine does not offer Native CA roots.
+        # Also: respect anything set before, e.g. to support GitHub's firewall
+        # feature, which requires its special CA bundle.
+        export CURL_CA_BUNDLE='/etc/ssl/certs/ca-certificates.crt'
+      fi
       # Test basic functionality
       ${_RUN_BIN} "${bin}" --disable --fail --connect-timeout 5 --max-time 15 --retry 2 --retry-connrefused --retry-max-time 60 \
         --verbose --user-agent 'curl' --head 'https://curl.se/'
