@@ -787,25 +787,25 @@ if [[ ! "${_CONFIG}" =~ (zero|bldtst|nocookie) ]]; then
   _DEPS+=' libpsl'
 fi
 
-need_certdata=0
+supports_certdata=0
 
 if [[ ! "${_CONFIG}" =~ (zero|bldtst) || "${_CONFIG}" = *'libssh1'* ]]; then
   if   [[ "${_CONFIG}" = *'libressl'* ]]; then
     _DEPS+=' libressl'
-    need_certdata=1
+    supports_certdata=1
   elif [[ "${_CONFIG}" = *'awslc'* ]]; then
     _DEPS+=' awslc'
-    need_certdata=1
+    supports_certdata=1
   elif [[ "${_CONFIG}" = *'boringssl'* ]]; then
     _DEPS+=' boringssl'
-    need_certdata=1
+    supports_certdata=1
   elif [[ "${_CONFIG}" = *'openssl'* ]]; then
     _DEPS+=' openssl'
-    need_certdata=1
+    supports_certdata=1
   elif [[ "${_OS}" = 'linux' ]] || \
        [[ ! "${_CONFIG}" =~ (pico|nano|micro|mini|ostls) ]]; then
     _DEPS+=' libressl'
-    need_certdata=1
+    supports_certdata=1
   fi
 fi
 
@@ -825,7 +825,7 @@ if [[ ! "${_CONFIG}" =~ (zero|bldtst|pico|nano|micro) || "${_CONFIG}" =~ (libssh
   fi
 fi
 
-if [ "${need_certdata}" = '1' ] && \
+if [ "${supports_certdata}" = '1' ] && \
    [ "${_OS}" != 'mac' ] && \
    [ "${_OS}" != 'win' ] && \
    [[ "${_CONFIG}" != *'nocertdata'* ]]; then
