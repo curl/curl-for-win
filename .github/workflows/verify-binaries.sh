@@ -24,7 +24,7 @@ for suffix in \
   win64-mingw.zip \
   win64-mingw.tar.xz \
   win64a-mingw.zip \
-  win64-mingw.tar.xz \
+  win64a-mingw.tar.xz \
 ; do
 
   url="$(curl --disable --fail --silent --show-error --connect-timeout 15 --max-time 60 --retry 3 --retry-connrefused --retry-max-time 60 \
