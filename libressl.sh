@@ -120,7 +120,7 @@ _VER="$1"
     if [ -f "${bin}" ]; then
       file "${bin}"
       # Produce 'openssl version -a'-like output without executing the build:
-      strings "${bin}" | grep -a -E '^(LibreSSL [0-9]|built on: |compiler: |platform: |[A-Z]+DIR: )' || true
+      "${_STRINGS_BIN}" "${bin}" | grep -a -E '^(LibreSSL [0-9]|built on: |compiler: |platform: |[A-Z]+DIR: )' || true
     fi
   done
 

@@ -1501,6 +1501,13 @@ build_single_target() {
     _LDFLAGS_GLOBAL+=' -Wl,--dependent-load-flag=0x800'  # 0x800 = LOAD_LIBRARY_SEARCH_SYSTEM32, requires llvm 20+
   fi
 
+  export _STRINGS_BIN
+  if [ "${_CC}" = 'llvm' ] && [ "${_TOOLCHAIN}" != 'llvm-apple' ]; then
+    _STRINGS_BIN='llvm-strings'
+  else
+    _STRINGS_BIN='strings'
+  fi
+
   # Used for ar, nm, ranlib
   _BINCORE_PREFIX="${_BINUTILS_PREFIX}"
   _BINCORE_SUFFIX="${_BINUTILS_SUFFIX}"
