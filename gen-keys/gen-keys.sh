@@ -50,10 +50,11 @@ mkdir -m 700 workdir
 
   # 5. SSH package signing key
 
+  name='id-curl-for-win-sign'
   # TODO: switch to mldsa87-p384
-  ../mk-ssh-keygen.sh mldsa44-ed25519 'id-curl-for-win-sign' ../id-curl-for-win-sign.key.asc
+  ../mk-ssh-keygen.sh mldsa44-ed25519 "${name}" ../id-curl-for-win-sign.key.asc
 
-  echo "id-curl-for-win-sign $(cat id-curl-for-win-sign.pub)" > ../id-curl-for-win-sign.id
+  cp -p -- "${name}.id" ../id-curl-for-win-sign.id
 
   # 6. SSH deploy key for CI script (restricted)
 

@@ -22,3 +22,12 @@ mv cosign.pub "${prfx}.pub"
 # Encrypt private key once again, for distribution (ASCII, binary)
 age-keygen  -pq --output="${prfx}.key.age.key"
 age --encrypt --identity="${prfx}.key.age.key" --armor "${prfx}.key" > "${prfx}.key.age.asc"
+
+if false; then  # needs internet
+  echo 'test payload' > test.bin
+  tr -d '\n' <<EOF | \
+  cosign sign-blob --yes --signing-algorithm=ecdsa-sha2-512-nistp521 --key="${prfx}.key" --bundle=test.bin.sigstore test.bin
+${key_pass}
+EOF
+  cosign verify-blob --key "${prfx}.pub" --bundle test.bin.sigstore test.bin
+fi

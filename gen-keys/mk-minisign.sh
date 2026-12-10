@@ -20,3 +20,9 @@ printf "%s\n%s\n" "${key_pass}" "${key_pass}" | minisign -G -p "${prfx}.pub" -s 
 # Encrypt private key once again, for distribution (ASCII, binary)
 age-keygen  -pq --output="${prfx}.key.age.key"
 age --encrypt --identity="${prfx}.key.age.key" --armor "${prfx}.key" > "${prfx}.key.age.asc"
+
+echo 'test payload' > test.bin
+minisign -S -s "${prfx}.key" -m test.bin <<EOF
+${key_pass}
+EOF
+minisign -Vp "${prfx}.pub" -m test.bin
