@@ -18,13 +18,10 @@ dl=''
 # machine. Both fragile/complex/slow/insecure.
 # https://github.com/debuerreotype/docker-debian-artifacts/issues/28
 # https://github.com/debuerreotype/docker-debian-artifacts/issues/15
-if false; then
-  # Install CA roots. It has the side-effect of also installing the openssl
-  # tool as a hard dependency, as of Forky.
-  ${sudo} apt-get --option Dpkg::Use-Pty=0 --yes update
-  ${sudo} apt-get --option Dpkg::Use-Pty=0 --yes install --no-install-suggests --no-install-recommends ca-certificates
-  # Update sources to use HTTPS
-  ${sudo} sed -i 's/http:/https:/g' /etc/apt/sources.list.d/debian.sources
+# To enable HTTPS in the container, pass:
+#   --volume /etc/ssl/certs:/etc/ssl/certs --env SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+if [ -n "${SSL_CERT_FILE:-}" ]; then  # inherit a CA bundle from the host machine
+  ${sudo} sed -i 's/http:/https:/g' /etc/apt/sources.list.d/debian.sources  # Update sources to use HTTPS
 fi
 
 if [[ "${CW_CONFIG:-}" != *'gcc'* ]]; then
