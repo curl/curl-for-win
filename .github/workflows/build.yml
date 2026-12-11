@@ -638,6 +638,7 @@ jobs:
         env:
           CW_LLVM_MINGW_DL: '1'
           CW_LLVM_MINGW_ONLY: '1'
+          CW_PDB: '1'
         run: |
           export CW_CONFIG="${GITHUB_REF_NAME}-werror-canonsrc-win-a64"
           export CW_REVISION="${GITHUB_SHA}"
