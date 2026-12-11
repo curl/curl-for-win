@@ -54,7 +54,7 @@ jobs:
 
   linux-glibc:
     if: ${{ github.repository_owner == 'curl' }}
-    name: 'Linux glibc (arm64, amd64)'
+    name: 'Linux glibc (arm64, amd64, riscv64)'
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 15
     environment: 'production'
@@ -72,7 +72,7 @@ jobs:
           SIGN_PKG_AGE_PASS: '${{ secrets.SIGN_PKG_AGE_PASS }}'
           SIGN_PKG_KEY_PASS: '${{ secrets.SIGN_PKG_KEY_PASS }}'
         run: |
-          export CW_CONFIG='werror-dev-linux-a64-x64'
+          export CW_CONFIG='werror-dev-linux'
           export CW_REVISION; CW_REVISION="$(TZ=UTC date +'%Y%m%d')"
           . ./_versions.sh
           export CW_CCSUFFIX='-22'

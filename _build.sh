@@ -1646,6 +1646,19 @@ build_single_target() {
     _LDFLAGS_GLOBAL+=" --gcc-install-dir=${ccrtdir}"
   fi
 
+  # special treatment for riscv64 cross-build, so that llvm/clang (ld.lld) finds the necessary
+  # crt objects: crtbeginS.o, crtendS.o, crti.o, crtn.o, Scrt1.o
+  # It remains unclear why this is necessary for riscv64 and not for arm64 or amd64.
+  if [ "${_CC}" = 'llvm' ] && [ "${_CRT}" = 'gnu' ] && [ "${_OS}" = 'linux' ] && [ "${_DISTRO}" = 'debian' ] && [ "${_CCRT}" = 'libgcc' ] && [ "${_CPU}" = 'r64' ]; then
+    gccroot="/usr/lib/gcc-cross/${_TRIPLETSH}"  # /usr/lib/gcc-cross/riscv64-linux-gnu/16
+    ccrtdir="$(find "${gccroot}" -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1 || true)"
+    if [ -z "${ccrtdir}" ]; then
+      >&2 echo '! Error: Failed to detect cross-gcc env root.'
+      exit 1
+    fi
+    _LDFLAGS_GLOBAL+=" --gcc-install-dir=${ccrtdir}"
+  fi
+
   # for curl and trurl, and potentially dependencies setting -Werror
   if [ "${_OS}" = 'linux' ] && [ "${_CC}" = 'llvm' ] && [ "${_CCVER}" = '22' ]; then
     # Do not error on:
