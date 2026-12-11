@@ -710,9 +710,6 @@ jobs:
           persist-credentials: false
           fetch-depth: '300'
       - name: 'build'
-        env:
-          CW_LLVM_MINGW_DL: '1'
-          CW_LLVM_MINGW_ONLY: '0'
         run: |
           export CW_CONFIG="${GITHUB_REF_NAME}-werror-win-gcc"
           export CW_REVISION="${GITHUB_SHA}"
