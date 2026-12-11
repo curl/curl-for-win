@@ -39,8 +39,9 @@ _VER="$1"
 
   if [ "${CW_PDB}" = '1' ]; then
     CFLAGS+=' -gcodeview'
-    CFLAGS+=" -ffile-prefix-map=${_ROOT}="  # reduce number of absolute paths in .pdb output
-    CFLAGS+=" -ffile-prefix-map=$(readlink -f "${CW_LLVM_MINGW_PATH}")="  # reduce number of absolute paths in .pdb output
+    # reduce number of absolute paths in .pdb output
+    CFLAGS+=" -ffile-prefix-map=${_ROOT}="
+    CFLAGS+=" -ffile-prefix-map=$(readlink -f "${CW_LLVM_MINGW_PATH}")="
     LDFLAGS_LIB+=' -Wl,/debug'  # have to use slash option prefix
   fi
 
