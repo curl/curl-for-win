@@ -110,6 +110,9 @@ set -o xtrace -o errexit -o nounset; [ -n "${BASH:-}${ZSH_NAME:-}" ] && set -o p
 # CW_MAP
 #      Build or not .map files. Default: 0 for release config
 #
+# CW_PDB
+#      Build or not .pdb files. Default: 0. (for win target, requires llvm)
+#
 # CW_NOTIME
 #      Do not measure built times. Default: 0
 #
@@ -362,6 +365,9 @@ fi
 if [ -z "${CW_MAP:-}" ]; then
   export CW_MAP='0'
   [[ "${_CONFIG}" != *'main'* ]] && CW_MAP='1'
+fi
+if [ -z "${CW_PDB:-}" ]; then
+  export CW_PDB='0'
 fi
 
 export _JOBS=2

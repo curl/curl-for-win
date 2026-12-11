@@ -32,9 +32,17 @@ _VER="$1"
 
   options=''
 
+  CFLAGS=''
   LDFLAGS=''
   LDFLAGS_BIN="${_LDFLAGS_BIN_GLOBAL}"
   LDFLAGS_LIB=''
+
+  if [ "${CW_PDB}" = '1' ]; then
+    CFLAGS+=' -gcodeview'
+    CFLAGS+=" -ffile-prefix-map=${_ROOT}="  # reduce number of absolute paths in .pdb output
+    CFLAGS+=" -ffile-prefix-map=$(readlink -f "${CW_LLVM_MINGW_PATH}")="  # reduce number of absolute paths in .pdb output
+    LDFLAGS_LIB+=' -Wl,/debug'  # have to use slash option prefix
+  fi
 
   if [[ "${_CONFIG}" != *'main'* ]]; then
     LDFLAGS+=' -v'
@@ -414,7 +422,7 @@ _VER="$1"
       -DBUILD_STATIC_LIBS=ON \
       -DCURL_HIDDEN_SYMBOLS=ON \
       -DCMAKE_RC_FLAGS="${_RCFLAGS_GLOBAL}" \
-      -DCMAKE_C_FLAGS="${_CFLAGS_GLOBAL_CMAKE} ${_CFLAGS_GLOBAL} ${_CPPFLAGS_GLOBAL} ${_LDFLAGS_GLOBAL}" \
+      -DCMAKE_C_FLAGS="${_CFLAGS_GLOBAL_CMAKE} ${_CFLAGS_GLOBAL} ${_CPPFLAGS_GLOBAL} ${CFLAGS} ${_LDFLAGS_GLOBAL}" \
       -DCMAKE_EXE_LINKER_FLAGS="${LDFLAGS} ${LDFLAGS_BIN}" \
       -DCMAKE_SHARED_LINKER_FLAGS="${LDFLAGS} ${LDFLAGS_LIB}" \
     ; then  # --debug-find --debug-trycompile
@@ -456,6 +464,10 @@ _VER="$1"
       sed "s|${_ROOT}||g" "${_BLDDIR}/${_out_src}${_map_name_bin}" > "${_PP}/bin/${_map_name_bin}"
     fi
     sed "s|${_ROOT}||g" "${_BLDDIR}/${_out_lib}${_map_name_lib}" > "${_PP}/${DYN_DIR}/${_map_name_lib}"
+  fi
+
+  if [ "${CW_PDB}" = '1' ]; then
+    cp -p "${_BLDDIR}/lib/libcurl${_CURL_DLL_SUFFIX}.pdb" "${_PP}/${DYN_DIR}/"
   fi
 
   # Make steps for determinism
@@ -505,6 +517,10 @@ _VER="$1"
       touch -c -r "${_ref}" "${_PP}"/bin/curl.map
     fi
     touch -c -r "${_ref}" "${_PP}/${DYN_DIR}"/*.map
+  fi
+
+  if [ "${CW_PDB}" = '1' ]; then
+    touch -c -r "${_ref}" "${_PP}/${DYN_DIR}"/*.pdb
   fi
 
   # Process curl tool and libcurl shared library
@@ -653,6 +669,10 @@ EOF
       cp -f -p "${_PP}"/bin/curl.map              "${_DST}"/bin/
     fi
     cp -f -p "${_PP}/${DYN_DIR}"/*.map          "${_DST}/${DYN_DIR}"/
+  fi
+
+  if [ "${CW_PDB}" = '1' ]; then
+    cp -f -p "${_PP}/${DYN_DIR}"/*.pdb          "${_DST}/${DYN_DIR}"/
   fi
 
   if [[ "${_DEPS}" = *'certdata'* ]]; then
