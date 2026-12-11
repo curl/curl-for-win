@@ -52,6 +52,8 @@ jobs:
   linters:
     name: 'linters'
     runs-on: ubuntu-24.04-firewall
+    permissions:
+      contents: read  # to read .github/egress-firewall.yaml; otherwise it is silently ignored
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -699,6 +701,8 @@ jobs:
   win-gcc:
     name: 'win-gcc'
     runs-on: ubuntu-24.04-firewall
+    permissions:
+      contents: read  # to read .github/egress-firewall.yaml; otherwise it is silently ignored
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
