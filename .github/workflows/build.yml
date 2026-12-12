@@ -22,7 +22,6 @@ env:
   CW_MAP: '1'
   CW_JOBS: '5'
   CW_CURL_TEST: '1'
-  CW_PKG_SIGN: '1'
   DO_NOT_TRACK: '1'
 
 jobs:
