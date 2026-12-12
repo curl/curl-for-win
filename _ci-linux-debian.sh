@@ -123,6 +123,13 @@ elif [[ "${CW_CONFIG:-}" = *'linux'* ]]; then
       extra+=' linux-libc-dev'  # for awslc/boringssl 'linux/random.h', openssl 'secure-memory' feature requiring 'linux/mman.h'
     fi
   else  # glibc
+    # Necessary for glibc-llvm-riscv64 builds for compatible startup objects:
+    if [[ "${CW_CONFIG:-}" != *'gcc'* && "${r64}" = 1 ]]; then
+      extra+=" gcc${CW_GCCSUFFIX}-riscv64-linux-gnu"
+      if [[ "${CW_CONFIG:-}" = *'awslc'* ]] || [[ "${CW_CONFIG:-}" = *'boringssl'* ]]; then
+        extra+=" g++${CW_GCCSUFFIX}-riscv64-linux-gnu"
+      fi
+    fi
     [[ "${unamem}" != 'aarch64' && "${a64}" = 1 ]] && extra+=' libc6-dev-arm64-cross'
     [[ "${unamem}" != 'riscv64' && "${r64}" = 1 ]] && extra+=' libc6-dev-riscv64-cross'
     [[ "${unamem}" != 'x86_64'  && "${x64}" = 1 ]] && extra+=' libc6-dev-amd64-cross'
