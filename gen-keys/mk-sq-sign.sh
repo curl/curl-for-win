@@ -53,6 +53,6 @@ EOF
 # verify direct
 sq verify --signer-file "${master}-public.asc" --signature-file test.bin.sig2 test.bin
 # verify import + id
-export SEQUOIA_CERT_STORE="${PWD}"/my-store-cert-consumer
+export SEQUOIA_CERT_STORE="${PWD}"/my-store-cert-test
 sq cert import "${master}-public.asc"
 sq verify --signer "${cert}" --signature-file test.bin.sig2 test.bin
