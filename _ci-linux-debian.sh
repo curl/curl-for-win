@@ -6,23 +6,23 @@
 # shellcheck disable=SC3040,SC2039
 set -o xtrace -o errexit -o nounset; [ -n "${BASH:-}${ZSH_NAME:-}" ] && set -o pipefail
 
-cat /etc/*-release
-
 export DEBIAN_FRONTEND='noninteractive'
 
-[ "${1:-}" = '--sudo' ] && sudo='sudo' || sudo=''
-extra=''
-dl=''
+cat /etc/*-release
 
-# Requires obtaining a CA root bundle via cleartext. Or from the host
-# machine. Both fragile/complex/slow/insecure.
-# https://github.com/debuerreotype/docker-debian-artifacts/issues/28
-# https://github.com/debuerreotype/docker-debian-artifacts/issues/15
+[ "${1:-}" = '--sudo' ] && sudo='sudo' || sudo=''
+
+# Needs obtaining a CA root bundle from the host machine.
 # To enable HTTPS in the container, pass:
-#   --volume /etc/ssl/certs:/etc/ssl/certs --env SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+#   --volume /etc/ssl/certs:/etc/ssl/certs-host --env SSL_CERT_FILE=/etc/ssl/certs-host/ca-certificates.crt
 if [ -n "${SSL_CERT_FILE:-}" ]; then  # inherit a CA bundle from the host machine
   ${sudo} sed -i 's/http:/https:/g' /etc/apt/sources.list.d/debian.sources  # Update sources to use HTTPS
 fi
+
+cat /etc/apt/sources.list.d/debian.sources
+
+extra=''
+dl=''
 
 if [[ "${CW_CONFIG:-}" != *'gcc'* ]]; then
   [ -n "${CW_CCSUFFIX:-}" ] || export CW_CCSUFFIX='-23'

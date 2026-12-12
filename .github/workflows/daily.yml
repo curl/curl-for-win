@@ -82,6 +82,7 @@ jobs:
           time podman pull "${OCI_IMAGE_DEBIAN_STABLE}"
           podman images --digests
           time podman run --volume "$(pwd):$(pwd)" --workdir "$(pwd)" \
+            --volume /etc/ssl/certs:/etc/ssl/certs-host --env SSL_CERT_FILE=/etc/ssl/certs-host/ca-certificates.crt \
             --env-file <(env | grep -a -E \
               '^(CI\b|CW_|SIGN_|COSIGN_|MINISIGN_|GITHUB_|DO_NOT_TRACK)') \
             "${OCI_IMAGE_DEBIAN_STABLE}" \
@@ -137,6 +138,7 @@ jobs:
           time podman pull "${OCI_IMAGE_DEBIAN_TESTING}"
           podman images --digests
           time podman run --volume "$(pwd):$(pwd)" --workdir "$(pwd)" \
+            --volume /etc/ssl/certs:/etc/ssl/certs-host --env SSL_CERT_FILE=/etc/ssl/certs-host/ca-certificates.crt \
             --env-file <(env | grep -a -E \
               '^(CI\b|CW_|SIGN_|COSIGN_|MINISIGN_|GITHUB_|DO_NOT_TRACK)') \
             "${OCI_IMAGE_DEBIAN_TESTING}" \
@@ -240,6 +242,7 @@ jobs:
           time podman pull "${OCI_IMAGE_DEBIAN_TESTING}"
           podman images --digests
           time podman run --volume "$(pwd):$(pwd)" --workdir "$(pwd)" \
+            --volume /etc/ssl/certs:/etc/ssl/certs-host --env SSL_CERT_FILE=/etc/ssl/certs-host/ca-certificates.crt \
             --env-file <(env | grep -a -E \
               '^(CI\b|CW_|SIGN_|COSIGN_|MINISIGN_|GITHUB_|DO_NOT_TRACK)') \
             "${OCI_IMAGE_DEBIAN_TESTING}" \
@@ -292,6 +295,7 @@ jobs:
           time podman pull "${OCI_IMAGE_DEBIAN_TESTING}"
           podman images --digests
           time podman run --volume "$(pwd):$(pwd)" --workdir "$(pwd)" \
+            --volume /etc/ssl/certs:/etc/ssl/certs-host --env SSL_CERT_FILE=/etc/ssl/certs-host/ca-certificates.crt \
             --env-file <(env | grep -a -E \
               '^(CI\b|CW_|SIGN_|COSIGN_|MINISIGN_|GITHUB_|DO_NOT_TRACK)') \
             "${OCI_IMAGE_DEBIAN_TESTING}" \

@@ -53,6 +53,7 @@ build_script:
       time podman pull "${OCI_IMAGE_DEBIAN_TESTING}"
       podman info
       time podman run --security-opt seccomp=unconfined --volume="$(pwd):$(pwd)" --workdir="$(pwd)" \
+        --volume /etc/ssl/certs:/etc/ssl/certs-host --env SSL_CERT_FILE=/etc/ssl/certs-host/ca-certificates.crt \
         --env-file=<(env | grep -a -E \
           '^(CW_|SIGN_|COSIGN_|MINISIGN_|DEPLOY_|APPVEYOR_|CI_|DO_NOT_TRACK)') \
         "${OCI_IMAGE_DEBIAN_TESTING}" \
