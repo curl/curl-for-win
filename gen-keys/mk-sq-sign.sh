@@ -14,8 +14,11 @@ master="${1:-release-test@localhost-sign}"
 export SEQUOIA_CERT_STORE="$PWD"/my-store-cert
 
 install -m 600 /dev/null "${master}.password"; key_pass="$(pwgen --secure 42 1 | tee -a "${master}.password")"
-out="$(sq --key-store "$PWD"/my-store key generate --userid "<${master}>" --own-key --expiration +10y --can-sign --cannot-authenticate --cannot-encrypt \
-  --cipher-suite mldsa87-ed448 --encryption-algorithm mlkem1024-x448 --signing-algorithm mldsa87-ed448 --new-password-file "${master}.password" \
+out="$(sq --key-store "$PWD"/my-store key generate \
+  --userid "<${master}>" --own-key --expiration +10y \
+  --can-sign --cannot-authenticate --cannot-encrypt \
+  --cipher-suite mldsa87-ed448 --encryption-algorithm mlkem1024-x448 --signing-algorithm mldsa87-ed448 \
+  --new-password-file "${master}.password" \
   --profile rfc9580 2>&1)"
 printf '%s' "${out}"
 cert="$(echo "${out}" | grep -E -o 'Fingerprint: [A-F0-9]+' | cut -c 14-)"
