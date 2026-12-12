@@ -7,6 +7,7 @@
 set -o xtrace -o errexit -o nounset; [ -n "${BASH:-}${ZSH_NAME:-}" ] && set -o pipefail
 
 cat /etc/*-release
+cat /etc/apk/repositories
 
 LLVM=''
 
