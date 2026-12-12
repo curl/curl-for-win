@@ -60,4 +60,12 @@ mkdir -m 700 workdir
 
   # TODO: switch to mldsa44-ed25519, then mldsa87-p384 once feasible
   ../mk-ssh-keygen.sh ecdsa 'id-curl-for-win-deploy' ../deploy.key.asc
+
+  # 7. sq (PGP) package signing key
+
+  name='curl-for-win-release@localhost-sign'
+  ../mk-sq-sign.sh "${name}"
+
+  cp -p -- "${name}-public.asc"                 ../sign-pkg-sq-public.asc
+  cp -p -- "${name}-subkey-private.asc.age.asc" ../sign-pkg-sq.key.asc
 )
