@@ -1234,7 +1234,16 @@ build_single_target() {
     # it requires manually installing package `libclang-rt-17-dev`.
     elif [ "${_OS}" = 'linux' ] && [ "${_DISTRO}" = 'debian' ]; then
       if [ "${unamem}" = "${_machine}" ] || [ -d 'my-pkg/usr/lib/clang' ]; then
-        _CCRT='clang-rt'
+        # FIXME: This combination fails to link with clang-rt, due to:
+        #        ld.lld-17: error: relocation R_RISCV_PCREL_HI20 cannot be used against symbol '__global_pointer$'; recompile with -fPIC
+        #        >>> defined in /usr/riscv64-linux-gnu/lib/Scrt1.o
+        #        >>> referenced by /usr/riscv64-linux-gnu/lib/Scrt1.o:(.text+0x2C)
+        #        Our workaround is to fall back to gcc parts for this.
+        if [ "${_CRT}" = 'gnu' ] && [ "${_CPU}" = 'r64' ]; then
+          :
+        else
+          _CCRT='clang-rt'
+        fi
       fi
     fi
   fi
@@ -1637,6 +1646,19 @@ build_single_target() {
     _LDFLAGS_GLOBAL+=" --gcc-install-dir=${ccrtdir}"
   fi
 
+  # special treatment for riscv64 cross-build, so that llvm/clang (ld.lld) finds the necessary
+  # crt objects: crtbeginS.o, crtendS.o, crti.o, crtn.o, Scrt1.o
+  # It remains unclear why this is necessary for riscv64 and not for arm64 or amd64.
+  if [ "${_CC}" = 'llvm' ] && [ "${_CRT}" = 'gnu' ] && [ "${_OS}" = 'linux' ] && [ "${_DISTRO}" = 'debian' ] && [ "${_CCRT}" = 'libgcc' ] && [ "${_CPU}" = 'r64' ]; then
+    gccroot="/usr/lib/gcc-cross/${_TRIPLETSH}"  # /usr/lib/gcc-cross/riscv64-linux-gnu/16
+    ccrtdir="$(find "${gccroot}" -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1 || true)"
+    if [ -z "${ccrtdir}" ]; then
+      >&2 echo '! Error: Failed to detect cross-gcc env root.'
+      exit 1
+    fi
+    _LDFLAGS_GLOBAL+=" --gcc-install-dir=${ccrtdir}"
+  fi
+
   # for curl and trurl, and potentially dependencies setting -Werror
   if [ "${_OS}" = 'linux' ] && [ "${_CC}" = 'llvm' ] && [ "${_CCVER}" = '22' ]; then
     # Do not error on:
@@ -1746,25 +1768,10 @@ build_single_target() {
           ccrtlib="-Wl,-l${ccrtlib%.*}"  # clang_rt.builtins-aarch64 or gcc
           libprefix="/usr/${_TRIPLETSH}/lib"
           _LDFLAGS_GLOBAL+=' -nodefaultlibs'
-          # On riscv64 glibc startup files are not compatible with clang_rt.
-          # Use the ones from the gcc-cross package instead.
-          #   ld.lld-17: error: relocation R_RISCV_PCREL_HI20 cannot be used against symbol '__global_pointer$'; recompile with -fPIC
-          #   >>> defined in /usr/riscv64-linux-gnu/lib/Scrt1.o
-          #   >>> referenced by /usr/riscv64-linux-gnu/lib/Scrt1.o:(.text+0x2C)
-          if [ "${_CPU}" = 'r64' ]; then
-            gccroot="/usr/lib/gcc-cross/${_TRIPLETSH}"  # /usr/lib/gcc-cross/riscv64-linux-gnu/16
-            gccrtdir="$(find "${gccroot}" -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1 || true)"
-            if [ -z "${gccrtdir}" ]; then
-              >&2 echo '! Error: Failed to detect cross-gcc env root.'
-              exit 1
-            fi
-            _LDFLAGS_GLOBAL+=" --gcc-install-dir=${gccrtdir}"
-          else
-            # lld by default wants to load startfiles from:
-            #   /usr/bin/../lib/gcc-cross/x86_64-linux-gnu/12/../../../../x86_64-linux-gnu/lib/
-            # or similar. Manually specify the ones belonging to glibc.
-            _LDFLAGS_GLOBAL+=" -nostartfiles ${libprefix}/Scrt1.o ${libprefix}/crti.o ${libprefix}/crtn.o"
-          fi
+          # lld by default wants to load startfiles from:
+          #   /usr/bin/../lib/gcc-cross/x86_64-linux-gnu/12/../../../../x86_64-linux-gnu/lib/
+          # or similar. Manually specify the ones belonging to glibc.
+          _LDFLAGS_GLOBAL+=" -nostartfiles ${libprefix}/Scrt1.o ${libprefix}/crti.o ${libprefix}/crtn.o"
           _LDFLAGS_GLOBAL+=" -L${libprefix} -L${ccrtdir} -Wl,-lc ${ccrtlib}"
         fi
         _LDFLAGS_GLOBAL+=' -rtlib=compiler-rt'
