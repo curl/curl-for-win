@@ -82,7 +82,7 @@ Passphrase: ${key_pass}
 EOF
 
 fp="$(cat "${master}-id.txt")"; rm -f -- "${master}-id.txt"
-echo "MY_GPG_SIGN_KEY=${fp}"
+echo "SIGN_PKG_KEY_ID=${fp}"
 
 # Save the automatically generated revocation certificate
 cp -p -- "${GNUPGHOME}/openpgp-revocs.d/${fp}.rev" "${master}-revocation.asc"
