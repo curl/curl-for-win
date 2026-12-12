@@ -22,7 +22,7 @@ if [[ "${CW_CONFIG:-}" = *'win'* ]]; then
   extra+=' py3-pefile'
   [ -n "${DEPLOY_AGE_PASS:+1}" ] && extra+=' openssh-client-default'
 elif [[ "${CW_CONFIG:-}" = *'linux'* ]]; then
-  apk add --no-cache checksec-rs --repository=https://dl-cdn.alpinelinux.org/alpine/edge/community/
+  extra+=' checksec-rs'
   extra+=' compiler-rt'  # for llvm
   if [[ "${CW_CONFIG:-}" = *'awslc'* ]] || [[ "${CW_CONFIG:-}" = *'boringssl'* ]]; then
     extra+=' libc++-static'  # for llvm
