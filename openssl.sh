@@ -81,8 +81,8 @@ _VER="$1"
     options+=' no-secure-memory'
   fi
 
-  # Enabling `no-deprecated` when possible.
-  if [[ "${_DEPS}" != *'libssh1'* ]]; then  # no supported by libssh as of 0.12.2
+  # Enable `no-deprecated` when possible.
+  if [[ "${_DEPS}" != *'libssh1'* ]]; then  # not supported by libssh as of 0.12.2
     options+=' no-deprecated'
   fi
 
@@ -126,8 +126,7 @@ _VER="$1"
   fi
   _ssldir='ssl'
 
-  # no-sm2-precomp: avoid a 3.2.0 optimization that makes libcrypto 0.5MB larger.
-  options+=' no-docs no-sm2-precomp no-quic'
+  options+=' no-sm2-precomp'  # avoid a 3.2.0 optimization that makes libcrypto 0.5MB larger.
 
   export OPENSSL_LOCAL_CONFIG_DIR=''
 
@@ -137,7 +136,9 @@ _VER="$1"
     ../Configure ${options} \
       no-filenames \
       no-legacy \
+      no-quic \
       no-apps \
+      no-docs \
       no-autoload-config \
       no-module \
       no-dso \
@@ -146,8 +147,9 @@ _VER="$1"
       no-bf no-rc4 no-cast \
       no-idea no-cmac no-rc2 no-mdc2 no-whirlpool \
       no-dsa \
+      no-argon2 no-scrypt no-blake2 \
       no-camellia no-ocb no-des no-dh no-ec2m no-gost no-md4 \
-      no-argon2 no-aria no-blake2 no-rmd160 no-scrypt no-siphash no-sm2 no-sm3 no-sm4 \
+      no-aria no-rmd160 no-siphash no-sm2 no-sm3 no-sm4 \
       no-async no-cmp no-cms no-dgram no-http no-multiblock no-seed no-siv no-srtp no-ts \
       no-ocsp \
       no-tests \
