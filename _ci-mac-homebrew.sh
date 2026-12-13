@@ -43,9 +43,9 @@ if [ -n "${extra}" ]; then
   export HOMEBREW_NO_ANALYTICS=1
   export HOMEBREW_NO_AUTO_UPDATE=1
   export HOMEBREW_NO_INSTALL_CLEANUP=1
-  brew update
+  time brew update
   # shellcheck disable=SC2086
-  brew install --quiet ${extra}
+  time brew install --quiet ${extra}
 fi
 
 if [[ "${CW_CONFIG:-}" = *'win'* ]] && command -v wine >/dev/null 2>&1; then

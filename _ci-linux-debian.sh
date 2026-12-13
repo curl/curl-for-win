@@ -150,15 +150,15 @@ fi
 
 [ -n "${SIGN_CODE_AGE_PASS:+1}${COSIGN_AGE_PASS:+1}${DEPLOY_AGE_PASS:+1}${MINISIGN_AGE_PASS:+1}${SIGN_PKG_AGE_PASS:+1}${SIGN_SSH_AGE_PASS:+1}" ] && extra+=' age'
 
-${sudo} apt-get --option Dpkg::Use-Pty=0 --yes update
+time ${sudo} apt-get --option Dpkg::Use-Pty=0 --yes update
 # shellcheck disable=SC2086
-${sudo} apt-get --option Dpkg::Use-Pty=0 --yes install --no-install-suggests --no-install-recommends \
+time ${sudo} apt-get --option Dpkg::Use-Pty=0 --yes install --no-install-suggests --no-install-recommends \
   curl ca-certificates git gpg gpg-agent patch rsync make cmake ninja-build \
   zip xz-utils time jq secure-delete ${extra}
 
 if [ -n "${dl}" ]; then
   # shellcheck disable=SC2086
-  apt-get --option Dpkg::Use-Pty=0 --yes download ${dl}
+  time apt-get --option Dpkg::Use-Pty=0 --yes download ${dl}
   # https://deb.debian.org/debian/pool/main/l/llvm-toolchain-17/libclang-rt-17-dev_17.0.5-1_arm64.deb -> libclang-rt-17-dev_1%3a17.0.5-1_arm64.deb
   for f in ./*.deb; do
     sha256sum --tag -- "${f}"
