@@ -35,7 +35,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
   ssh-keygen -Y verify -n file -f id-curl-for-win-sign.id -I id-curl-for-win-sign -s curl-8.23.0_11-win64-mingw.zip.sig < curl-8.23.0_11-win64-mingw.zip
   ```
   or PGP6 (limited to macOS daily builds for now), with:
-  [`FBECB0E57B38A6B6F336ADCA8E32DCCD8DC47DFAF80D56BE9C540E20F540B315`](https://raw.githubusercontent.com/curl/curl-for-win/main/sign-pkg-public.pgp6.asc)
+  [`FBEC B0E5 7B38 A6B6 F336 ADCA 8E32 DCCD  8DC4 7DFA F80D 56BE 9C54 0E20 F540 B315`](https://raw.githubusercontent.com/curl/curl-for-win/main/sign-pkg-public.pgp6.asc)
   ```sh
   sq cert import sign-pkg-public.pgp6.asc
   sq verify --signer FBECB0E57B38A6B6F336ADCA8E32DCCD8DC47DFAF80D56BE9C540E20F540B315 --signature-file curl-8.24.0_2-win64-mingw.zip.pgp6.asc curl-8.24.0_2-win64-mingw.zip
