@@ -129,7 +129,7 @@ set -o xtrace -o errexit -o nounset; [ -n "${BASH:-}${ZSH_NAME:-}" ] && set -o p
 #      Enable package signing. Default: 1 for the 'main' branch, 0 otherwise
 #
 # SIGN_CODE_AGE_PASS, SIGN_CODE_KEY_PASS: for code signing
-# COSIGN_AGE_PASS, COSIGN_KEY_PASS, MINISIGN_AGE_PASS, MINISIGN_KEY_PASS, SIGN_SSH_AGE_PASS, SIGN_SSH_KEY_PASS, SIGN_PKG_AGE_PASS, SIGN_PKG_KEY_PASS: for package signing
+# COSIGN_AGE_PASS, COSIGN_KEY_PASS, MINISIGN_AGE_PASS, MINISIGN_KEY_PASS, SIGN_SSH_AGE_PASS, SIGN_SSH_KEY_PASS, SIGN_PKG_AGE_PASS, SIGN_PKG_KEY_PASS, SIGN_PGP6_AGE_PASS, SIGN_PGP6_KEY_PASS: for package signing
 # DEPLOY_AGE_PASS, DEPLOY_KEY_PASS: for publishing results
 #      Secrets used for the above operations.
 #      Optional. Skipping any operation missing a secret.
@@ -465,7 +465,7 @@ fi
 
 # Download PQC-compatible age version if not offered by the environment
 if [ "${_HOST}" = 'linux' ] && \
-   [ -n "${SIGN_CODE_AGE_PASS:+1}${COSIGN_AGE_PASS:+1}${DEPLOY_AGE_PASS:+1}${MINISIGN_AGE_PASS:+1}${SIGN_PKG_AGE_PASS:+1}${SIGN_SSH_AGE_PASS:+1}" ]; then
+   [ -n "${SIGN_CODE_AGE_PASS:+1}${COSIGN_AGE_PASS:+1}${DEPLOY_AGE_PASS:+1}${MINISIGN_AGE_PASS:+1}${SIGN_PKG_AGE_PASS:+1}${SIGN_PGP6_AGE_PASS:+1}${SIGN_SSH_AGE_PASS:+1}" ]; then
   age_ver_str="$(age --version | tr -d 'v')"
   age_ver="$(printf '%02d%02d' \
     "$(printf '%s' "${age_ver_str}" | cut -d '.' -f 1)" \
@@ -491,10 +491,23 @@ SIGN_PKG_KEY='sign-pkg-key.pgp4.asc'
 if [ -s "${SIGN_PKG_KEY}" ] && \
    [ -n "${SIGN_PKG_KEY_ID:-}" ] && \
    [ -n "${SIGN_PKG_AGE_PASS:+1}" ]; then
-    age --decrypt --identity=- "${SIGN_PKG_KEY}" <<EOF | \
+  age --decrypt --identity=- "${SIGN_PKG_KEY}" <<EOF | \
   gpg --batch --quiet --import
 ${SIGN_PKG_AGE_PASS}
 EOF
+fi
+
+# Decrypt package signing key (PGP6)
+if command -v sq >/dev/null 2>&1; then
+  export SIGN_PGP6_KEY='sign-pkg-key.pgp6'
+  if [ -s "${SIGN_PGP6_KEY}.asc" ] && \
+     [ -n "${SIGN_PGP6_AGE_PASS:+1}" ]; then
+    install -m 600 /dev/null "${SIGN_PGP6_KEY}"
+    age --decrypt --identity=- "${SIGN_PGP6_KEY}.asc" >> "${SIGN_PGP6_KEY}" <<EOF
+${SIGN_PGP6_AGE_PASS}
+EOF
+    sq version || true
+  fi
 fi
 
 # Download PQC-compatible cosign version if not offered by the environment

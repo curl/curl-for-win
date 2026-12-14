@@ -49,6 +49,8 @@ jobs:
           SIGN_CODE_KEY_PASS: '${{ secrets.SIGN_CODE_KEY_PASS }}'
           SIGN_PKG_AGE_PASS: '${{ secrets.SIGN_PKG_AGE_PASS }}'
           SIGN_PKG_KEY_PASS: '${{ secrets.SIGN_PKG_KEY_PASS }}'
+          SIGN_PGP6_AGE_PASS: '${{ secrets.SIGN_PGP6_AGE_PASS }}'
+          SIGN_PGP6_KEY_PASS: '${{ secrets.SIGN_PGP6_KEY_PASS }}'
           CW_LLVM_MINGW_DL: '1'
           CW_LLVM_MINGW_ONLY: '1'
         run: |

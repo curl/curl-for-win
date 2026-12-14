@@ -105,6 +105,7 @@ create_pkg() {
   if [ -z "${_suf}" ] || \
      [ "${CW_PKG_SIGN:-}" = '1' ]; then
     ./_sign-pkg-pgp4.sh "${_pkg}"
+    ./_sign-pkg-pgp6.sh "${_pkg}"
     ./_sign-pkg-cosign.sh "${_pkg}"
     ./_sign-pkg-minisign.sh "${_pkg}"
     ./_sign-pkg-ssh.sh "${_pkg}"

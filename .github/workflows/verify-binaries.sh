@@ -13,6 +13,7 @@ echo '::group::versions'
 cosign version
 minisign -v
 ssh -V
+sq version
 gpg --version
 echo '::endgroup::'
 
@@ -32,6 +33,7 @@ for suffix in \
 
   echo "--- Downloading ${url}"
   rm -f _pkg.bin*
+  # TODO: add _pkg.bin.pgp6.asc once available
   curl --disable --fail --silent --show-error --connect-timeout 15 --max-time 60 --retry 3 --retry-connrefused --retry-max-time 60 \
     --output _pkg.bin          "${url}" \
     --output _pkg.bin.asc      "${url}.asc" \
@@ -49,6 +51,10 @@ for suffix in \
   minisign -VP U0w3vo1g7QVRvV08HoI9VE1G2EN6mmw1PkWqzanw5QRjM1zYJMFNWoi4 -m _pkg.bin
   echo '--- SSH ---'
   ssh-keygen -Y verify -n file -f id-curl-for-win-sign.id -I id-curl-for-win-sign -s _pkg.bin.sig < _pkg.bin
+  echo '--- PGP6 ---'
+  if [ -f _pkg.bin.pgp6.asc ]; then  # TODO: delete this condition once used live
+    sq verify --signer-file sign-pkg-public.pgp6.asc --signature-file _pkg.bin.pgp6.asc _pkg.bin
+  fi
   echo '--- PGP4 ---'
   gpg --batch --keyserver-options timeout=15 --display-charset utf-8 --keyid-format 0xlong --verify-options show-primary-uid-only \
     --verify _pkg.bin.asc _pkg.bin 2>&1
