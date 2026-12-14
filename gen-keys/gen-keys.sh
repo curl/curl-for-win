@@ -20,11 +20,11 @@ mkdir -m 700 workdir
   cp -p -- "${name}_${year}-ca-cert.pem"      ../curl-for-win-ca-cert.pem
   cp -p -- "${name}_${year}-code.p12.age.asc" ../sign-code.p12.asc
 
-  # 2. GPG package signing key
+  # 2. PGP4 package signing key
 
   name='curl-for-win-release-test'
   mail="${name}@localhost"
-  ../mk-gpg-sign.sh '' "${name}" "${mail}"
+  ../mk-pgp4-sign.sh '' "${name}" "${mail}"
 
   cp -p -- "${mail}-sign-public.asc"          ../sign-pkg-public.asc
   cp -p -- "${mail}-sign-private.gpg.age.asc" ../sign-pkg.gpg.asc
