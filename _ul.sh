@@ -62,7 +62,7 @@ else
   sha256sum --tag -- "${_ALL}" | tee "${_ALL}.txt"
   touch -c -r "${_ALL}" "${_ALL}.txt"
 
-  ./_sign-pkg.sh "${_ALL}"
+  ./_sign-pkg-pgp4.sh "${_ALL}"
   ./_sign-pkg-cosign.sh "${_ALL}"
   ./_sign-pkg-minisign.sh "${_ALL}"
   ./_sign-pkg-ssh.sh "${_ALL}"
