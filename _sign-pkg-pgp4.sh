@@ -13,7 +13,7 @@ if [ -n "${SIGN_PKG_KEY_ID:-}" ] && \
    [ -n "${SIGN_PKG_KEY_PASS:+1}" ] && \
    gpg --list-public-keys "${SIGN_PKG_KEY_ID}" >/dev/null 2>&1; then
   file="$1"
-  echo "Package signing: '${file}'"
+  echo "Package signing (PGP4): '${file}'"
   gpg --batch --yes --no-tty \
     --pinentry-mode loopback --passphrase-fd 0 \
     --keyid-format 0xlong \

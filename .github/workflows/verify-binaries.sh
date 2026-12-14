@@ -49,7 +49,7 @@ for suffix in \
   minisign -VP U0w3vo1g7QVRvV08HoI9VE1G2EN6mmw1PkWqzanw5QRjM1zYJMFNWoi4 -m _pkg.bin
   echo '--- SSH ---'
   ssh-keygen -Y verify -n file -f id-curl-for-win-sign.id -I id-curl-for-win-sign -s _pkg.bin.sig < _pkg.bin
-  echo '--- PGP ---'
+  echo '--- PGP4 ---'
   gpg --batch --keyserver-options timeout=15 --display-charset utf-8 --keyid-format 0xlong --verify-options show-primary-uid-only \
     --verify _pkg.bin.asc _pkg.bin 2>&1
   echo '--- SHA-256 ---'
