@@ -27,7 +27,7 @@ mkdir -m 700 workdir
   ../mk-pgp4-sign.sh '' "${name}" "${mail}"
 
   cp -p -- "${mail}-sign-public.asc"          ../sign-pkg-public.asc
-  cp -p -- "${mail}-sign-private.gpg.age.asc" ../sign-pkg.gpg.asc
+  cp -p -- "${mail}-sign-private.gpg.age.asc" ../sign-pkg-key.pgp4.asc
 
   # 3. minisign package signing key
 
