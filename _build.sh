@@ -486,7 +486,7 @@ if [ "${_HOST}" = 'linux' ] && \
   age --version
 fi
 
-# Decrypt package signing key
+# Decrypt package signing key (PGP4)
 SIGN_PKG_KEY='sign-pkg-key.pgp4.asc'
 if [ -s "${SIGN_PKG_KEY}" ] && \
    [ -n "${SIGN_PKG_KEY_ID:-}" ] && \
