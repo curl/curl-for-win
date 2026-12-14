@@ -63,7 +63,7 @@ mkdir -m 700 workdir
 
   # 7. PGP6 package signing key
 
-  name='curl-for-win-release@localhost-sign'
+  name='curl-for-win-release-test-pgp6@localhost-sign'
   ../mk-pgp6-sign.sh "${name}"
 
   cp -p -- "${name}-public.asc"                 ../sign-pkg-public.pgp6.asc

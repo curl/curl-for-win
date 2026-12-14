@@ -45,13 +45,13 @@ age-keygen  -pq --output="${master}-subkey-private.asc.age.key"
 age --encrypt --identity="${master}-subkey-private.asc.age.key" --armor "${master}-subkey-private.asc" > "${master}-subkey-private.asc.age.asc"
 
 echo 'test payload' > test.bin
-rm -f test.bin.sig2
-sq --batch --password-file /dev/stdin sign --signer-file "${master}-subkey-private.asc" --signature-file test.bin.sig2 test.bin <<EOF
+rm -f test.bin.pgp6.asc
+sq --batch --password-file /dev/stdin sign --signer-file "${master}-subkey-private.asc" --signature-file test.bin.pgp6.asc test.bin <<EOF
 ${key_pass}
 EOF
 # verify direct
-sq verify --signer-file "${master}-public.asc" --signature-file test.bin.sig2 test.bin
+sq verify --signer-file "${master}-public.asc" --signature-file test.bin.pgp6.asc test.bin
 # verify import + id
 export SEQUOIA_CERT_STORE="${PWD}"/my-store-cert-test
 sq cert import "${master}-public.asc"
-sq verify --signer "${cert}" --signature-file test.bin.sig2 test.bin
+sq verify --signer "${cert}" --signature-file test.bin.pgp6.asc test.bin
