@@ -66,6 +66,6 @@ mkdir -m 700 workdir
   name='curl-for-win-release@localhost-sign'
   ../mk-pgp6-sign.sh "${name}"
 
-  cp -p -- "${name}-public.asc"                 ../sign-pkg-sq-public.asc
-  cp -p -- "${name}-subkey-private.asc.age.asc" ../sign-pkg-sq.key.asc
+  cp -p -- "${name}-public.asc"                 ../sign-pkg-public.pgp6.asc
+  cp -p -- "${name}-subkey-private.asc.age.asc" ../sign-pkg-key.pgp6.asc
 )
