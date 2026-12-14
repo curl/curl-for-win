@@ -589,7 +589,7 @@ if [ "${_OS}" = 'win' ] && \
   elif [ -x "$(pwd)/osslsigncode-local" ]; then
     export _OSSLSIGNCODE; _OSSLSIGNCODE="$(pwd)/osslsigncode-local"
     "${_OSSLSIGNCODE}" --version
-  elif [ -n "${SIGN_PKG_KEY_PASS:+1}" ]; then
+  elif [ -n "${SIGN_CODE_AGE_PASS:+1}" ]; then
     unset SIGN_CODE_KEY_PASS
     echo "! WARNING: osslsigncode not found, code signing disabled."
   fi
