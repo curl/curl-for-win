@@ -37,7 +37,7 @@ sq packet dump "${master}-subkey-private.asc" > "${master}-subkey-private.asc.pk
 sq packet dump --hex "${master}-subkey-private.asc" > "${master}-subkey-private.asc.dump.txt"
 
 printf '%s' "${cert}" > "${master}-id.txt"
-echo "SIGN_PKG_KEY_ID=${cert}"
+echo "SIGN_PGP6_KEY_ID=${cert}"
 
 # Encrypt private key once again, for distribution (ASCII, binary)
 rm -f "${master}-subkey-private.asc.age.key"
