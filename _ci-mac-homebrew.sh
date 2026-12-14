@@ -35,8 +35,9 @@ fi
 [ -n "${COSIGN_AGE_PASS:+1}" ] && extra+=' cosign'
 [ -n "${MINISIGN_AGE_PASS:+1}" ] && extra+=' minisign'
 [ -n "${SIGN_SSH_AGE_PASS:+1}" ] && extra+=' openssh'
+[ -n "${SIGN_PGP6_AGE_PASS:+1}" ] && extra+=' sequoia-sq'
 
-[ -n "${SIGN_CODE_AGE_PASS:+1}${COSIGN_AGE_PASS:+1}${DEPLOY_AGE_PASS:+1}${MINISIGN_AGE_PASS:+1}${SIGN_PKG_AGE_PASS:+1}${SIGN_SSH_AGE_PASS:+1}" ] && extra+=' age'
+[ -n "${SIGN_CODE_AGE_PASS:+1}${COSIGN_AGE_PASS:+1}${DEPLOY_AGE_PASS:+1}${MINISIGN_AGE_PASS:+1}${SIGN_PKG_AGE_PASS:+1}${SIGN_PGP6_AGE_PASS:+1}${SIGN_SSH_AGE_PASS:+1}" ] && extra+=' age'
 
 if [ -n "${extra}" ]; then
   export HOMEBREW_NO_ANALYTICS_MESSAGE_OUTPUT=1
