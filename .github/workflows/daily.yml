@@ -35,6 +35,9 @@ jobs:
     timeout-minutes: 2
     steps:
       - name: 'install prereqs'
+        env:
+          HOMEBREW_NO_ANALYTICS_MESSAGE_OUTPUT: '1'
+          HOMEBREW_NO_ANALYTICS: '1'
         run: |
           sudo rm -f /etc/apt/apt.conf.d/20apt-esm-hook.conf || true
           sudo find /etc/apt/sources.list.d -type f -not -name 'ubuntu.sources' -delete -print
