@@ -143,7 +143,7 @@ _VER="$1"
     fi
     options+=' -DENABLE_UNIX_SOCKETS=OFF'
     options+=' -DCURL_DISABLE_WEBSOCKETS=ON'
-    options+=' -DCURL_DISABLE_LDAP=ON -DCURL_DISABLE_LDAPS=ON'
+    options+=' -DCURL_DISABLE_LDAP=ON'
   else
     [[ "${_CONFIG}" = *'noftp'* ]] && options+=' -DCURL_DISABLE_FTP=ON'
     if [ "${_OS}" = 'win' ]; then
