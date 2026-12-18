@@ -14,7 +14,7 @@ export CURL_HASH=fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b17
 # Create revision string
 # NOTE: Set _REV to 1 after bumping CURL_VER_, then increment for each
 #       CI rebuild via `main` branch push (e.g. after bumping a dependency).
-export _REV="${CW_REVISION:-1}"
+export _REV="${CW_REVISION:-2}"
 
 export TRURL_VER_='0.16.2'
 export TRURL_HASH=b07ef059eb1655a88bf964046a6c7205613b04492c510c8ec87528e2d12d616f
