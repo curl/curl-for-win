@@ -16,8 +16,8 @@ export CURL_HASH=fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b17
 #       CI rebuild via `main` branch push (e.g. after bumping a dependency).
 export _REV="${CW_REVISION:-1}"
 
-export TRURL_VER_='0.16.1'
-export TRURL_HASH=aac947d4fb421a58abc19a3771e87942cd4721b8f855c433478c94c11a8203ba
+export TRURL_VER_='0.16.2'
+export TRURL_HASH=b07ef059eb1655a88bf964046a6c7205613b04492c510c8ec87528e2d12d616f
 
 export CERTDATA_VER_='2026-12-16-dc58fd395ea971969c2a42b8f04efadfeacc6801'
 export CERTDATA_HASH=7feb7e5999cbe4a2d528ecfcc851f4e21f39ed86ea3f93bc1b0c149093944b3a

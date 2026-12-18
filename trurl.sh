@@ -8,11 +8,6 @@ set -o xtrace -o errexit -o nounset; [ -n "${BASH:-}${ZSH_NAME:-}" ] && set -o p
 
 export _NAM _VER _OUT _BAS _DST
 
-if [ "${TRURL_VER_}" = '0.16.1' ]; then
-  ./trurl-gnumake.sh "$@"
-  exit $?
-fi
-
 _NAM="$(basename "$0" | cut -f 1 -d '.')"
 _VER="$1"
 
