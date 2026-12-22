@@ -139,7 +139,7 @@ ipfs/ipns     | ✓       | ✓       | ✓       | ✓       | ✓       | ✓ 
 ldap/ldaps    | ✓       |         | ✓       | ✓       | ✓       | ✓       | ✓       |         |
 mqtt/mqtts    | ✓       | ✓       | ✓       | ✓       | ✓       | ✓       | ✓       |         |
 pop3/pop3s    | ✓       | ✓       | ✓       | ✓       | ✓       | ✓       | ✓       |         |
-rtsp          | ✓       | ✓       | ✓       | ✓       | ✓       | ✓       | ✓       |         |
+rtsp/rtsps³   | ✓       | ✓       | ✓       | ✓       | ✓       | ✓       | ✓       |         |
 scp/sftp      | ✓       | ✓       | ✓       | ✓       | ✓       |         |         |         |
 smtp/smtps    | ✓       | ✓       | ✓       | ✓       | ✓       | ✓       | ✓       |         |
 telnet        | ✓       | ✓       | ✓       | ✓       | ✓       | ✓       | ✓       |         |
@@ -148,6 +148,7 @@ ws/wss        | ✓       | ✓       | ✓       | ✓       | ✓       | ✓ 
 
 - ¹: platform-dependent
 - ²: experimental
+- ³: expected in upcoming release 8.25.0
 - noh3: HTTP/2
 - mini: without brotli and zstd, with OS TLS backend (Schannel) if available
 - micro: without libssh2
