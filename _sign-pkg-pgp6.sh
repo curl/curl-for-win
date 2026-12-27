@@ -13,6 +13,7 @@ if [ -n "${SIGN_PGP6_KEY:-}" ] && \
    [ -s "${SIGN_PGP6_KEY}" ] && \
    [ -n "${SIGN_PGP6_KEY_PASS:+1}" ]; then
   file="$1"
+  sq inspect "${SIGN_PGP6_KEY}"
   echo "Package signing (PGP6): '${file}'"
   sq --batch --password-file /dev/stdin sign --signer-file "${SIGN_PGP6_KEY}" --signature-file "${file}.pgp6.asc" "${file}" <<EOF
 ${SIGN_PGP6_KEY_PASS}
