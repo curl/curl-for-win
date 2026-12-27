@@ -515,6 +515,7 @@ EOF
     fi
   fi
   sq version || true
+  sq config inspect policy
 fi
 
 # Download PQC-compatible cosign version if not offered by the environment
