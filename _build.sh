@@ -499,15 +499,22 @@ fi
 
 # Decrypt package signing key (PGP6)
 if command -v sq >/dev/null 2>&1; then
-  export SIGN_PGP6_KEY='sign-pkg-key.pgp6'
-  if [ -s "${SIGN_PGP6_KEY}.asc" ] && \
-     [ -n "${SIGN_PGP6_AGE_PASS:+1}" ]; then
-    install -m 600 /dev/null "${SIGN_PGP6_KEY}"
-    age --decrypt --identity=- "${SIGN_PGP6_KEY}.asc" >> "${SIGN_PGP6_KEY}" <<EOF
+  sequoia_ver_str="$(sq version 2>&1 | head -n 1 | cut -d ' ' -f 2)"
+  sequoia_ver="$(printf '%02d%02d%02d' \
+    "$(printf '%s' "${sequoia_ver_str}" | cut -d '.' -f 1)" \
+    "$(printf '%s' "${sequoia_ver_str}" | cut -d '.' -f 2)" \
+    "$(printf '%s' "${sequoia_ver_str}" | cut -d '.' -f 3)")"
+  if [ "${sequoia_ver}" -ge 010501 ]; then  # debian:forky
+    export SIGN_PGP6_KEY='sign-pkg-key.pgp6'
+    if [ -s "${SIGN_PGP6_KEY}.asc" ] && \
+       [ -n "${SIGN_PGP6_AGE_PASS:+1}" ]; then
+      install -m 600 /dev/null "${SIGN_PGP6_KEY}"
+      age --decrypt --identity=- "${SIGN_PGP6_KEY}.asc" >> "${SIGN_PGP6_KEY}" <<EOF
 ${SIGN_PGP6_AGE_PASS}
 EOF
-    sq version || true
+    fi
   fi
+  sq version || true
 fi
 
 # Download PQC-compatible cosign version if not offered by the environment
