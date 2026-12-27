@@ -515,6 +515,8 @@ EOF
     fi
   fi
   sq version || true
+  sq config inspect paths
+  sq config inspect network
   sq config inspect policy
   sq config get
 fi
