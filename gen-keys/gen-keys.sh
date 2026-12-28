@@ -68,4 +68,13 @@ mkdir -m 700 workdir
 
   cp -p -- "${name}-public.asc"                 ../sign-pkg-public.pgp6.asc
   cp -p -- "${name}-subkey-private.asc.age.asc" ../sign-pkg-key.pgp6.asc
+
+  # 8. PGP6-SOP (Stateless OpenPGP) package signing key
+
+  name='curl-for-win-release-test-sop-sign'
+  # TODO: switch to PQC once supported
+  ../mk-pgp6-sop-sign.sh "${name}"
+
+  cp -p -- "${name}-public.asc"          ../sign-pkg-sop-public.pgp6.asc
+  cp -p -- "${name}-private.pgp.age.asc" ../sign-pkg-sop-key.pgp6.asc
 )
