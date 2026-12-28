@@ -7,7 +7,8 @@
 set -o errexit -o nounset; [ -n "${BASH:-}${ZSH_NAME:-}" ] && set -o pipefail
 
 # Requires:
-#   brew install sequoia-sq
+#   brew install sequoia-sq age pwgen
+#   apt install sq age pwgen
 
 master="${1:-release-test@localhost-sign}"
 
