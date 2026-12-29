@@ -6,7 +6,7 @@
 # EXPERIMENTAL
 
 # This script makes a local curl (and dependencies) build.
-# Start it in a curl-for-win repo sandbox.
+# Start it in a curl-for-win repository sandbox.
 # Output is generated in the same directory.
 
 # shellcheck disable=SC3040,SC2039

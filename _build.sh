@@ -31,7 +31,7 @@ set -o xtrace -o errexit -o nounset; [ -n "${BASH:-}${ZSH_NAME:-}" ] && set -o p
 #
 # CW_CONFIG
 #      Build configuration. Certain keywords select certain configurations. E.g.: 'main-micro'.
-#      Optional. Default: 'main' (inherited from the active repo branch name)
+#      Optional. Default: 'main' (inherited from the active repository branch name)
 #
 #      Supported keywords:
 #        main       production build
