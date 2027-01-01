@@ -209,7 +209,7 @@ set -o xtrace -o errexit -o nounset; [ -n "${BASH:-}${ZSH_NAME:-}" ] && set -o p
 #   libssh           cmake
 #   libssh2          cmake-unity
 #   curl             cmake-unity
-#   trurl            cmake gnumake
+#   trurl            cmake
 #   osslsigncode     cmake
 
 cd -- "$(dirname "$0")"
